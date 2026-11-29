@@ -23,6 +23,7 @@ const ALL_PAGES = [
   { file: 'magic', name: '魔法與法術' },
   { file: 'farming', name: '農業與烹飪' },
   { file: 'forging', name: '鍛造與強化' },
+  { file: 'herbalism', name: '採藥與製藥' },
   { file: 'academy', name: '三聖學' },
   { file: 'carriage', name: '馬車與載具' },
   { file: 'calendar', name: '馬茲提卡曆法' }
@@ -65,6 +66,7 @@ async function loadPage(fileName) {
       }
       else if (fileName === 'magic') initMagicPage();
       else if (fileName === 'farming') initFarmingPage();
+      else if (fileName === 'herbalism') initHerbalismPage();
       else if (fileName === 'equipment') initEquipmentPage();
       else if (fileName === 'combat') initCombatPage();
       else if (fileName === 'journey') initJourneyPage(); 
@@ -749,4 +751,113 @@ function initCalendarPage() {
 function initReligionPage() {
   // 宗教頁面使用 .index-btn 切換 .magic-section 內容
   initTabs('.index-btn[data-target]', 'magic-section');
+}
+
+// 採藥與製藥頁面 (Herbalism) 初始化
+function initHerbalismPage() {
+  // 1. 主分頁切換 (採藥與製藥規則 / 藥劑與酊劑配方 / 酊劑濃縮輔材 / 市價與交易基準 / 六大地形草藥圖鑑)
+  initTabs('.epoch-btn[data-target]', 'rule-content');
+
+  // 2. 製藥子分頁切換 (恢復與防護 / 戰術武器油與劇毒 / 草藥酊劑濃縮)
+  const brewBtns = contentContainer.querySelectorAll('.brew-sub-btn');
+  brewBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      brewBtns.forEach(b => b.classList.remove('active-tab'));
+      contentContainer.querySelectorAll('.brew-sub-content').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active-tab');
+      const target = contentContainer.querySelector(`#${btn.dataset.brewtarget}`);
+      if (target) {
+        target.classList.add('active');
+        gsap.fromTo(target, { opacity: 0, y: 5 }, { opacity: 1, y: 0, duration: 0.25 });
+      }
+    });
+  });
+
+  // 3. 六大地形子分頁 + 珍稀度篩選 + 跨地形即時搜尋
+  let currentRarityFilter = 'all';
+  const searchInput = contentContainer.querySelector('#herbSearchInput');
+  const searchStatus = contentContainer.querySelector('#herbSearchStatus');
+  const terrainBtns = contentContainer.querySelectorAll('.sub-epoch-btn');
+  const rarityBtns = contentContainer.querySelectorAll('.rarity-filter-btn');
+
+  function applyHerbFilters() {
+    const q = searchInput ? searchInput.value.trim().toLowerCase() : '';
+    const activeTerrainBtn = contentContainer.querySelector('.sub-epoch-btn.active-tab');
+    const activeTerrainId = activeTerrainBtn ? activeTerrainBtn.dataset.subtarget : 'terrain-jungle';
+    let totalMatches = 0;
+
+    contentContainer.querySelectorAll('#terrainPanels .sub-rule-content').forEach(panel => {
+      const isSelectedTerrain = panel.id === activeTerrainId;
+      const shouldInspect = q !== '' || isSelectedTerrain;
+
+      if (!shouldInspect) {
+        panel.classList.remove('active');
+        return;
+      }
+
+      let panelVisibleCards = 0;
+      panel.querySelectorAll('.rarity-section').forEach(sec => {
+        const secRarity = sec.dataset.raritySection;
+        const rarityAllowed = (currentRarityFilter === 'all' || currentRarityFilter === secRarity);
+
+        let secVisibleCards = 0;
+        sec.querySelectorAll('.herb-card').forEach(card => {
+          const hay = (card.dataset.search || '').toLowerCase();
+          const textMatch = (q === '' || hay.includes(q));
+          if (rarityAllowed && textMatch) {
+            card.style.display = '';
+            secVisibleCards++;
+            panelVisibleCards++;
+            totalMatches++;
+          } else {
+            card.style.display = 'none';
+          }
+        });
+
+        sec.style.display = secVisibleCards > 0 ? '' : 'none';
+      });
+
+      if (q !== '') {
+        panel.classList.toggle('active', panelVisibleCards > 0);
+      } else {
+        panel.classList.toggle('active', isSelectedTerrain);
+      }
+    });
+
+    if (searchStatus) {
+      if (q !== '') {
+        searchStatus.textContent = totalMatches > 0 ? `跨地形找到 ${totalMatches} 種符合條件的草藥` : '找不到符合條件的草藥';
+      } else if (currentRarityFilter !== 'all') {
+        searchStatus.textContent = `目前地形顯示 ${totalMatches} 種草藥（已篩選珍稀度）`;
+      } else {
+        searchStatus.textContent = '選擇下方地形與珍稀度瀏覽完整圖鑑';
+      }
+    }
+  }
+
+  terrainBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (searchInput && searchInput.value.trim() !== '') {
+        searchInput.value = '';
+      }
+      terrainBtns.forEach(b => b.classList.remove('active-tab'));
+      btn.classList.add('active-tab');
+      applyHerbFilters();
+    });
+  });
+
+  rarityBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      rarityBtns.forEach(b => b.classList.remove('active-filter'));
+      btn.classList.add('active-filter');
+      currentRarityFilter = btn.dataset.rfilter;
+      applyHerbFilters();
+    });
+  });
+
+  if (searchInput) {
+    searchInput.addEventListener('input', applyHerbFilters);
+  }
+
+  initGlobalPopups();
 }
