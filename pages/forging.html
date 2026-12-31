@@ -256,8 +256,8 @@
         <div class="stat-item"><span class="stat-label">失敗後果</span><span class="stat-value">依照強化物品</span></div>
       </div>
       <p style="margin-top:15px; border-top:1px dashed rgba(255,255,255,0.1); padding-top:10px;">
-        <strong>推擲檢定：</strong><br>
-        若檢定失敗，你可以選擇「推擲」重骰。你必須接受新的結果，並且無論成功與否，你都會獲得 <strong>【力竭】</strong> 狀態。
+        <strong>強推檢定：</strong><br>
+        若檢定失敗，你可以選擇「強推」重骰。你必須接受新的結果，並且無論成功與否，你都會獲得 <strong>【力竭】</strong> 狀態。
       </p>
     </div>
 
@@ -268,14 +268,14 @@
         <li><strong>鍛匠大師：</strong>此能力需要鍛匠工具。你可以利用鍛匠工具做以下的事情：
         <ul>
             <li>在一刻時間內，你可以消耗 3 WP，銳化一把帶有黑曜石刀刃或尖端的武器。當使用銳化武器進行攻擊時，目標的護甲值會視為降低 2 點。一旦在戰鬥中使用銳化武器進行過攻擊或格擋，銳化效果會在該戰鬥結束後終止。</li>
-            <li>在一班時間內，你可以嘗試從裝備列表中打造一把黑曜石武器。這個過程需要重量為 1 的黑曜石。消耗的 WP 等於物品的金幣價格（向上取整）。若你沒有足夠的 WP，你可以將工作分成好幾班的時間來處理。</li>
+            <li>在一班時間內，你可以嘗試從裝備列表中打造一把黑曜石武器。這個過程需要重量為 1 的黑曜石。消耗的 WP 等於物品的日幣價格（向上取整）。若你沒有足夠的 WP，你可以將工作分成好幾班的時間來處理。</li>
             <li>或者，你可以使用蒐集到的材料試圖強化裝備。</li>
         </ul>
         </li>
         <li><strong>木匠大師：</strong>此能力需要木匠工具。你可以利用木匠工具做以下的事情：
         <ul>
             <li>以一個動作，你可以消耗 1 WP 對門、牆壁或其他無生命物體造成 1d12 傷害（無視護甲值）。</li>
-            <li>在一班時間內，你可以嘗試從裝備列表中打造一個木製物品，例如棍棒、長棍。這個過程需要重量為 1 的木頭。消耗的 WP 等於物品的金幣價格（向上取整）。</li>
+            <li>在一班時間內，你可以嘗試從裝備列表中打造一個木製物品，例如棍棒、長棍。這個過程需要重量為 1 的木頭。消耗的 WP 等於物品的日幣價格（向上取整）。</li>
             <li>或者，你可以使用蒐集到的材料試圖強化裝備。</li>
         </ul>
         </li>
@@ -289,7 +289,7 @@
         <li><strong>織匠大師：</strong>此能力需要織布工具。你可以利用織布工具做以下的事情：
         <ul>
             <li>在一刻時間內，你可以消耗 2 WP，臨時加固一件棉甲的防護效果。該棉甲的護甲值暫時 + 1。一旦在戰鬥中承受過傷害，該強化效果會在該戰鬥結束後終止。</li>
-            <li>在一班時間內，你可以嘗試從裝備列表中打造一套服裝。這個過程需要重量為 1 的植物纖維或羽毛。消耗的 WP 等於物品的金幣價格（向上取整）。若你沒有足夠的 WP，你可以將工作分成好幾班的時間來處理。</li>
+            <li>在一班時間內，你可以嘗試從裝備列表中打造一套服裝。這個過程需要重量為 1 的植物纖維或羽毛。消耗的 WP 等於物品的日幣價格（向上取整）。若你沒有足夠的 WP，你可以將工作分成好幾班的時間來處理。</li>
             <li>或者，你可以使用蒐集到的材料試圖強化裝備。</li>
         </ul>
         </li>
@@ -340,12 +340,12 @@
             
             <tr><td colspan="3" style="background:rgba(255,255,255,0.05);text-align:center;color:#888;font-size:0.8rem;">第 2 階 (Tier 2) - 正常檢定</td></tr>
             <tr><td><span class="tag-name">殘暴 (Brutal)</span><br><span class="req-tag req-wood">木匠大師</span><span class="req-tag req-smith">鍛匠大師</span></td><td style="color:#f1c40f">x 20</td><td>攻擊傷害擲出最大值時，你可以再擲一次傷害骰並添加到造成的總傷害中。此效果可以重複觸發，直至你停止。<br><span style="font-size:0.85rem;color:#888">具有【銳利】、【放血槽】或【硬化】。</span></td></tr>
-            <tr><td><span class="tag-name">破甲 (Flanged)</span><br><span class="req-tag req-wood">木匠大師</span><span class="req-tag req-smith">鍛匠大師</span></td><td style="color:#f1c40f">x 20</td><td>命中時該目標時其護甲-1。此效果可以重複觸發。<br><span style="font-size:0.85rem;color:#888">限鈍擊武器。</span></td></tr>
-            <tr><td><span class="tag-name">精良 (Superior)</span><br><span class="req-tag req-wood">木匠大師</span><span class="req-tag req-smith">鍛匠大師</span></td><td style="color:#f1c40f">x 20</td><td>該武器的傷害骰增加一階。（例如，1d6變為 1d8，1d10 變為 1d12），最高到1d12。<br><span style="font-size:0.85rem;color:#888">僅限僅 1 顆傷害骰的武器。</span></td></tr>
+            <tr><td><span class="tag-name">破甲 (Flanged)</span><br><span class="req-tag req-wood">木匠大師</span><span class="req-tag req-smith">鍛匠大師</span></td><td style="color:#f1c40f">x 20</td><td>命中目標時，其護甲 -1。此效果可以重複觸發。<br><span style="font-size:0.85rem;color:#888">限鈍擊武器。</span></td></tr>
+            <tr><td><span class="tag-name">卓越 (Superior)</span><br><span class="req-tag req-wood">木匠大師</span><span class="req-tag req-smith">鍛匠大師</span></td><td style="color:#f1c40f">x 20</td><td>該武器的傷害骰增加一階。（例如，1d6變為 1d8，1d10 變為 1d12），最高到1d12。<br><span style="font-size:0.85rem;color:#888">僅限僅 1 顆傷害骰的武器。</span></td></tr>
             <tr><td><span class="tag-name">鋸齒 (Saw-toothed)</span><br><span class="req-tag req-smith">鍛匠大師</span></td><td style="color:#f1c40f">x 20</td><td>對生物額外 1d4 傷害。<br><span style="font-size:0.85rem;color:#888">限揮砍武器。</span></td></tr>
             
             <tr><td colspan="3" style="background:rgba(255,255,255,0.05);text-align:center;color:#888;font-size:0.8rem;">第 3 階 (Tier 3) - 劣勢檢定</td></tr>
-            <tr><td><span class="tag-name">極致 (Masterwork)</span><br><span class="req-tag req-smith">傳奇工匠</span></td><td style="color:#f1c40f">x 30</td><td>額外 <strong>+1 攻擊與傷害</strong>。<br><span style="font-size:0.85rem;color:#888">具有【殘暴】或【精良】。</span></td></tr>
+            <tr><td><span class="tag-name">極致 (Masterwork)</span><br><span class="req-tag req-wood">木匠大師</span><span class="req-tag req-smith">鍛匠大師</span></td><td style="color:#f1c40f">x 30</td><td>攻擊檢定結果 <strong>-1</strong>，且傷害 <strong>+1</strong>。<br><span style="font-size:0.85rem;color:#888">具有【殘暴】或【卓越】，且工藝達 18。</span></td></tr>
           </tbody>
         </table>
       </div>
@@ -387,7 +387,7 @@
         <div class="hero-desc">
           <h4>羽織工匠 Pluma Weaver</h4>
           <p><strong>英雄能力：羽符編印 (Iris-Rhyme Inscription)</strong><br>
-          掌握虹韻秘密。消耗羽毛在非金屬裝備編織字形。成功獲得【工藝等級+3】充能。唸出指令即可觸發。當充能數歸零後，裝備變為普通裝備，需重新編織字形。</p>
+          掌握虹韻秘密。消耗羽毛在非金屬裝備編織字形。成功獲得【工藝等級 ÷ 3】充能。唸出指令即可觸發。當充能數歸零後，裝備變為普通裝備，需重新編織字形。</p>
         </div>
       </div>
 
@@ -399,7 +399,7 @@
         <ul>
           <li><strong>保存光的火種：</strong>在札爾特克的血腥統治下，只有羽織工匠懂得如何將太陽的能量「編碼」進盾牌與斗篷中。他們製作的不是裝備，而是<strong>儲存神聖能量的聖器</strong>。</li>
           <li><strong>維護文明的結構：</strong>當祭司們忙著殺人獻祭時，羽織工匠使用虹韻來加固城牆、引導水源、預測天氣。他們是維持馬茲提卡社會運作的隱形支柱。</li>
-          <li><strong>準備歸來：</strong>傳說中，當庫塔爾歸來的那一天，所有的羽織工匠將同時唸出一段終極的【虹韻】，解鎖千百年來編織在所有裝備中的能量，為神鋪設一條光之道路。</li>
+          <li><strong>準備歸來：</strong>傳說中，當夸爾特歸來的那一天，所有的羽織工匠將同時唸出一段終極的【虹韻】，解鎖千百年來編織在所有裝備中的能量，為神鋪設一條光之道路。</li>
         </ul>
         <p><strong>為何被稱為「虹韻 (Iris-Rhyme)」？</strong><br>
         <strong>虹 (Iris)：</strong>代表羽毛的色彩與光澤。工匠們發現，羽毛的顏色其實是光線在微觀結構上的折射。不同的顏色代表不同的能量波長。<br>
@@ -682,7 +682,7 @@
         <div class="hero-desc">
           <h4>獸刻工匠 Hishna Carver</h4>
           <p><strong>英雄能力：骨鳴雕刻 (Resonant Carving)</strong><br>
-          掌握骨鳴秘密。在野獸素材雕刻獸紋。自由動作花費 3 WP 咆哮觸發。獸刻效果每使用一次，會對裝備造成永久性的耐久損耗（無法靠工藝檢定修復），當該裝備耐久歸零時徹底損壞無法再使用。</p>
+          掌握骨鳴秘密。在野獸素材雕刻獸紋。自由動作花費 3 WP 咆哮觸發。獸刻效果每使用一次，會依各獸紋標示的數值永久扣除裝備耐久（無法靠工藝檢定修復），當該裝備耐久歸零時徹底損壞無法再使用。</p>
         </div>
       </div>
 
@@ -691,7 +691,7 @@
         <p>傳說中，獸刻工匠的始祖並非一人，而是一群在同一天被推上祭壇的戰俘。當大祭司高舉那把傳說中「永不磨損」的神聖黑曜石匕首，準備刺穿戰俘的胸膛時，戰俘在瀕死的腎上腺素爆發中，聽到了常人忽略的聲音。他聽見那把匕首在尖叫——那不是神力，那是<strong>高頻震動</strong>。祭司吟唱的咒語，實際上是一種<strong>聲學密碼</strong>，用來維持黑曜石內部不穩定的張力，使其邊緣達到原子級的鋒利。</p>
         <p>在那一刻，戰俘看穿了神的謊言。札爾特克沒有賜予鋒利，祂只是教導了祭司如何用聲音「共振」石頭。他鼓起肺部所有的空氣，從喉嚨深處發出了一聲極度反常的、不和諧的<strong>「逆向咆哮」</strong>。這聲咆哮不是祈禱，它是<strong>干涉波</strong>。它精準地撞擊在匕首的共振頻率上。</p>
         <p>在成千上萬信徒的注視下，那把象徵神權的匕首沒有刺入心臟，而是在半空中<strong>炸裂</strong>成粉末。衝擊波震聾了祭壇上的祭司，碎裂的黑曜石片像彈片一樣切開了守衛的盔甲。這場混亂引發了暴動。倖存的俘虜們撿起地上的碎片，模仿那聲咆哮。他們驚恐地發現，當他們發出那種野獸般的低吼時，手中的石頭會變熱、會震動，能輕易切開祭司的防護。那天，他們不是靠神的憐憫逃脫的，他們是靠<strong>竊取了神的聲學技術</strong>殺出去的。</p>
-        <p>這些逃入叢林的倖存者，成為了第一代 <strong>Hishna-Te（獸刻大師）</strong>。他們不再相信祈禱。他們意識到：「希什納 (Hishna) 不是邪惡的魔法，它是<strong>生物與結構的物理法則</strong>。札爾特克只是一個壟斷了這項技術的暴君。」他們開始研究叢林中的怪獸——為什麼狩豹的吼聲能震懾靈魂？為什麼獅鷲的骨骼能承受巨大的咬合力？他們將這些生物學特徵轉化為<strong>導音槽</strong>，雕刻在裝備上，並用自己的聲音作為引擎來驅動它們。</p>
+        <p>這些逃入叢林的倖存者，成為了第一代 <strong>Hishna-Te（獸刻大師）</strong>。他們不再相信祈禱。他們意識到：「希什納 (Hishna) 不是邪惡的魔法，它是<strong>生物與結構的物理法則</strong>。札爾特克只是一個壟斷了這項技術的暴君。」他們開始研究叢林中的怪獸——為什麼捷豹的吼聲能震懾靈魂？為什麼獅鷲的骨骼能承受巨大的咬合力？他們將這些生物學特徵轉化為<strong>導音槽</strong>，雕刻在裝備上，並用自己的聲音作為引擎來驅動它們。</p>
       </div>
       
 <div class="tree-grid" style="overflow-x:auto;">
@@ -701,10 +701,10 @@
     
     <input type="checkbox" id="h-ocelotl" hidden>
     <label class="skill-card" id="card-h-ocelotl" for="h-ocelotl">
-      <div class="card-header"><span class="s-name">狩豹之顎</span><span class="s-cost">耐久 -2 | 劍/斧</span></div>
+      <div class="card-header"><span class="s-name">捷豹之顎</span><span class="s-cost">耐久 -2 | 劍/斧</span></div>
       <div class="card-body">
         <div class="body-inner">
-          <span class="meta-tag">頻率：Grrrr (低頻喉音) | 材料：狩豹下顎</span>
+          <span class="meta-tag">頻率：Grrrr (低頻喉音) | 材料：捷豹下顎</span>
           <p>攻擊動作。黑曜石利齒高速震動。該輪武器傷害變為「揮砍」，且可以無視護甲。</p>
         </div>
       </div>
@@ -760,7 +760,7 @@
       <div class="card-body">
         <div class="body-inner">
           <span class="meta-tag">頻率：Screee! (尖叫) | 材料：吼猴聲帶</span>
-          <p>錐形 6 米。生物需過 CON 檢定，否則因耳膜劇痛而暈眩一輪。</p>
+          <p>錐形 6 米。生物需過體質檢定，否則因耳膜劇痛而暈眩一輪。</p>
         </div>
       </div>
     </label>
@@ -840,7 +840,7 @@
       <div class="card-header"><span class="s-name">熱能鋸齒</span><span class="s-cost">耐久 -3 | 武器</span></div>
       <div class="card-body">
         <div class="body-inner">
-          <span class="meta-tag">需求：工藝 16．狩豹之顎</span>
+          <span class="meta-tag">需求：工藝 16．捷豹之顎</span>
           <p><strong>頻率：Woosh | 材料：高純度黑曜石</strong><br>刀刃超高頻震動。攻擊額外造成 D6 火焰傷害(對金屬護甲者造成 2D6)，且攻擊無視護甲。</p>
         </div>
       </div>

@@ -17,42 +17,96 @@
     border-bottom: 1px solid rgba(201, 163, 90, 0.3);
     background: rgba(0,0,0,0.2);
   }
-  
+
   .school-icon { font-size: 2.5rem; display: block; margin-bottom: 10px; color: var(--gold); }
-  
+
   /* 學派內文樣式 */
-  .school-quote { 
+  .school-quote {
     font-family: 'Noto Serif TC', serif;
-    font-style: italic; 
-    color: #e7d3a8; 
-    margin-bottom: 20px; 
-    border-left: 3px solid var(--gold); 
+    font-style: italic;
+    color: #e7d3a8;
+    margin-bottom: 20px;
+    border-left: 3px solid var(--gold);
     padding-left: 15px;
     line-height: 1.6;
   }
-  .school-footer-quote { 
-    text-align: right; 
-    font-size: 0.9em; 
-    color: #888; 
-    margin-top: 20px; 
+  .school-footer-quote {
+    text-align: right;
+    font-size: 0.9em;
+    color: #999;
+    margin-top: 20px;
     padding-top: 15px;
-    border-top: 1px dashed rgba(255,255,255,0.1); 
+    border-top: 1px dashed rgba(255,255,255,0.1);
     font-style: italic;
   }
   .sub-title {
-    color: var(--jade);
+    color: #6fc497;
     font-weight: bold;
     margin-top: 20px;
     margin-bottom: 10px;
     display: inline-block;
-    border-bottom: 1px solid rgba(27, 94, 60, 0.5);
+    border-bottom: 1px solid rgba(111, 196, 151, 0.45);
   }
 
-  /* RWD 優化：5個按鈕在手機上改為 3+2 排列，避免太擠 */
-  @media (max-width: 600px) {
-    .index-links { grid-template-columns: repeat(3, 1fr) !important; }
-    .index-links button:nth-last-child(-n+2) { grid-column: auto / span 1; } /* 讓最後兩個自動填滿或換行 */
-    .index-links button:last-child { grid-column: span 2; } /* 讓最後一個佔兩格 (若想置中) */
+  /* === 學院擴充元件（皆以 ac- 開頭，不影響其他頁面） === */
+  .ac-nav-links { grid-template-columns: repeat(5, 1fr); }
+  .ac-page p { line-height: 1.85; }
+
+  .ac-table-wrap { overflow-x: auto; margin: 14px 0 6px; }
+  .ac-table { width: 100%; border-collapse: collapse; font-size: 0.94rem; line-height: 1.7; }
+  .ac-table th {
+    text-align: left; color: var(--gold); white-space: nowrap;
+    padding: 9px 12px; background: rgba(201, 163, 90, 0.1);
+    border-bottom: 1px solid rgba(201, 163, 90, 0.4);
+  }
+  .ac-table td { padding: 10px 12px; vertical-align: top; color: #ddd; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .ac-table td:first-child { color: #f0dcae; font-weight: bold; white-space: nowrap; }
+
+  .ac-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 14px; margin: 14px 0; }
+  .ac-item {
+    background: rgba(0,0,0,0.25);
+    border: 1px solid rgba(201, 163, 90, 0.22);
+    border-radius: 6px;
+    padding: 14px 16px;
+  }
+  .ac-item h5 { margin: 0 0 6px; color: #f0dcae; font-size: 1.02rem; font-family: 'Noto Serif TC', serif; }
+  .ac-item p { margin: 0 0 8px; font-size: 0.93rem; line-height: 1.75; color: #d2cec5; }
+  .ac-item p:last-child { margin-bottom: 0; }
+  .ac-item .ac-meta { color: #a89f8d; font-size: 0.86rem; }
+
+  /* 年表 */
+  .ac-timeline { margin: 16px 0 6px 6px; padding: 0 0 0 22px; border-left: 2px solid rgba(201, 163, 90, 0.35); list-style: none; }
+  .ac-timeline > li { position: relative; margin: 0 0 24px; }
+  .ac-timeline > li:last-child { margin-bottom: 4px; }
+  .ac-timeline > li::before {
+    content: ""; position: absolute; left: -29px; top: 7px;
+    width: 10px; height: 10px; border: 2px solid var(--gold);
+    background: #14100a; transform: rotate(45deg);
+  }
+  .ac-when { display: block; color: var(--gold); font-size: 0.86rem; letter-spacing: 1px; }
+  .ac-what { display: block; color: #f3e4c2; font-family: 'Noto Serif TC', serif; font-size: 1.1rem; font-weight: bold; margin: 2px 0 6px; }
+  .ac-timeline p { margin: 0 0 8px; color: #d6d2c9; }
+
+  /* 架構圖 */
+  .ac-org { margin: 18px 0 8px; text-align: center; }
+  .ac-org-row { display: grid; gap: 12px; }
+  .ac-org-row.r3 { grid-template-columns: repeat(3, 1fr); }
+  .ac-org-row.r6 { grid-template-columns: repeat(6, 1fr); }
+  .ac-org-row.r4 { grid-template-columns: repeat(4, 1fr); }
+  .ac-node { border: 1px solid rgba(201, 163, 90, 0.4); border-radius: 6px; background: rgba(0,0,0,0.35); padding: 10px 8px; color: #f0dcae; font-weight: bold; font-size: 0.95rem; }
+  .ac-node small { display: block; color: #b5ad9d; font-weight: normal; font-size: 0.8rem; line-height: 1.5; margin-top: 3px; }
+  .ac-node.top { border-width: 2px; border-color: var(--gold); max-width: 460px; margin: 0 auto; }
+  .ac-link { width: 2px; height: 18px; margin: 0 auto; background: rgba(201, 163, 90, 0.5); }
+  .ac-org-label { color: #a89f8d; font-size: 0.82rem; letter-spacing: 2px; margin: 0 0 8px; }
+
+  .ac-play { margin-top: 18px; padding: 12px 16px; border-left: 3px solid #6fc497; background: rgba(27, 94, 60, 0.18); color: #d8e6dd; line-height: 1.8; font-size: 0.94rem; }
+  .ac-play strong { color: #8fd8b0; }
+
+  @media (max-width: 700px) {
+    .ac-nav-links { grid-template-columns: repeat(2, 1fr) !important; }
+    .ac-org-row.r6, .ac-org-row.r4 { grid-template-columns: repeat(2, 1fr); }
+    .ac-org-row.r3 { grid-template-columns: 1fr; }
+    .ac-table { min-width: 560px; }
   }
 </style>
 
@@ -61,189 +115,630 @@
   <div class="ornament-divider"></div>
   <p class="intro-text">
     馬茲提卡大陸上最權威的知識體系，連結天象、數理與神學的殿堂。在這裡，理性之火長燃於神與凡人之間。<br>
-    <span style="font-size: 0.9em; color: var(--gold);">總院：帕伊特 / 烏拉托斯 (Ulatos)</span>
+    <span style="font-size: 0.9em; color: var(--gold);">總院：帕伊特 / 烏爾托斯 (Ulatos)</span>
   </p>
 </header>
 
-<nav class="page-index">
+<nav class="page-index" onclick="var b=event.target.closest('.index-btn');if(!b)return;this.querySelectorAll('.index-btn').forEach(function(x){x.classList.toggle('active-tab',x===b)});document.querySelectorAll('.ac-page .magic-section').forEach(function(s){s.classList.toggle('active',s.id===b.getAttribute('data-target'))});">
   <span class="index-label">學院檔案 ACADEMY ARCHIVES</span>
-  <div class="index-links" style="grid-template-columns: repeat(5, 1fr);">
-    <button class="index-btn active-tab" data-target="tab-overview">學院概覽</button>
-    <button class="index-btn" data-target="tab-vitalogy">生知學</button>
-    <button class="index-btn" data-target="tab-celestonomy">天律學</button>
-    <button class="index-btn" data-target="tab-numeronomy">數律學</button>
-    <button class="index-btn" data-target="tab-theonomy">神律學</button>
+  <div class="index-links ac-nav-links">
+    <button type="button" class="index-btn active-tab" data-target="tab-overview">學院概覽</button>
+    <button type="button" class="index-btn" data-target="tab-history">學院歷史</button>
+    <button type="button" class="index-btn" data-target="tab-structure">組織架構</button>
+    <button type="button" class="index-btn" data-target="tab-campus">四地院區</button>
+    <button type="button" class="index-btn" data-target="tab-study">求學之路</button>
+    <button type="button" class="index-btn" data-target="tab-vitalogy">生知學</button>
+    <button type="button" class="index-btn" data-target="tab-celestonomy">天律學</button>
+    <button type="button" class="index-btn" data-target="tab-numeronomy">數律學</button>
+    <button type="button" class="index-btn" data-target="tab-theonomy">神律學</button>
+    <button type="button" class="index-btn" data-target="tab-world">外務與傳聞</button>
   </div>
 </nav>
 
-<main>
+<main class="ac-page">
 
+  <!-- ==================== 1. 學院概覽 ==================== -->
   <section id="tab-overview" class="magic-section active">
-    
-    <div class="academy-quote">
-      「知識之環連結天地，理性之火長燃於神與凡之間。」
-    </div>
+    <div class="academy-quote">「知識之環連結天地，理性之火長燃於神與凡之間。」</div>
 
     <div class="rule-display-area">
-      
       <div class="rule-card active">
-        <h3>🏛️ 組織與架構 (Organization)</h3>
+        <h3>🏛️ 三聖學院是什麼</h3>
         <p>
-          三聖學院是馬茲提卡大陸上最權威的知識體系，由天律、數律與神律三大學院組成。其總院位於帕伊特的烏拉托斯，由數律學派主導研究，象徵理性與科技的核心。
-          學院設有理事院，由三院導師與中立的「平衡者」共同主持，以維持各派權力與資源的均衡。分院遍布佩澤拉克、圖坎與比丘烏姆，分別象徵應用、觀測與信仰的延伸。
+          三聖學院由<strong>天律</strong>、<strong>數律</strong>與<strong>神律</strong>三大學院組成，成立於諸神隱沒之後不久，至今不到百年。它繼承的學問卻古老得多：天律源自帕伊特海岸的石影塔，數律源自烏爾托斯的比例學院，神律則在祭司失去神諭的年代裡誕生。
         </p>
-        <div class="table-scroll">
-          <table class="vehicle-stats">
-            <thead><tr><th>機構</th><th>職責</th><th>組成</th></tr></thead>
+        <p>
+          諸神不再回應祈禱時，各城邦的曆法開始彼此錯位，魔法變得難以預料，祭司也說不清哪一天該向誰獻禮。三派學者為此首度聯手，重新校訂神聖曆。這項工作讓他們贏得各城邦的信任，也讓「三聖」從三門學問變成了一座學院。
+        </p>
+      </div>
+
+      <div class="rule-card">
+        <h3>📜 學院概要</h3>
+        <div class="ac-table-wrap">
+          <table class="ac-table">
             <tbody>
-              <tr>
-                <td><strong>理事院</strong><br>(The Council)</td>
-                <td>最高決策機構，協調資源與權力平衡。</td>
-                <td>三院導師 + 中立「平衡者」</td>
-              </tr>
-              <tr>
-                <td><strong>烏拉托斯總院</strong><br>(Ulatos Main)</td>
-                <td>核心研究與檔案保存。</td>
-                <td>數律主導，藏有古老的創世石板。</td>
-              </tr>
-              <tr>
-                <td><strong>分院體系</strong></td>
-                <td>延伸研究與應用。</td>
-                <td>
-                  <strong>佩澤拉克：</strong>應用技術與軍事工程<br>
-                  <strong>圖坎：</strong>天文觀測與曆法維護<br>
-                  <strong>比丘烏姆：</strong>信仰研究與神學辯證
-                </td>
-              </tr>
+              <tr><td>總院</td><td>帕伊特首都烏爾托斯，由數律學派主導，保存古老的創世石板</td></tr>
+              <tr><td>分院</td><td>佩澤拉克（應用）、圖坎（觀測）、比丘烏姆（信仰）</td></tr>
+              <tr><td>最高機構</td><td>理事院：三院首席導師，加上中立的「平衡者」</td></tr>
+              <tr><td>徽記</td><td>三枚相扣的環，分別為黑曜石、赤銅與白玉。三環圍出的中央空處稱為「第四環」，代表不入院牆的生知學</td></tr>
+              <tr><td>院訓</td><td>「先觀，後算，再問神。」</td></tr>
+              <tr><td>核心職責</td><td>制訂曆法、監督祭期、審核律法、預警災異，並在戰亂時提供諮議</td></tr>
+              <tr><td>招收對象</td><td>完成城邦學校五年教育者，不限族裔與城邦</td></tr>
             </tbody>
           </table>
         </div>
       </div>
 
       <div class="rule-card highlight">
+        <h3>⭕ 「三聖」與第四張空席</h3>
+        <p>
+          院方的正式說法是，「三聖」指天、數、神三種律。民間則相信它指的是三位創院者：<strong>瑪索亞．光觀者</strong>、<strong>奧蘇特．計序者</strong>與<strong>亞瑪赫．奎奧提爾</strong>。
+        </p>
+        <p>
+          當年受邀的其實有四人。生知學的<strong>伊札特．長行者</strong>聽完整場議論，留下一句「文字不會教會你如何生存，唯有飢餓與雨水能」，便起身離去。創院者為他保留了座位。直到今日，理事院的石室裡仍有第四張席子，沒有人坐，也沒有人敢撤走。
+        </p>
+      </div>
+
+      <div class="rule-card">
         <h3>🌍 學院的社會角色</h3>
         <p>
-          三聖學院不僅是知識殿堂，更是大陸秩序的維繫者。理事院負責制訂曆法、監督祭期、審核律法，並在戰亂或災變時提供決策指導。
-          學者被尊稱為「理性祭司」，他們以理解而非權力引導信仰。每十年舉行的「羽律朝聖行」象徵理性回歸信仰，提醒學者知識的最終目標是平衡與和諧。
-          正因三聖學院的存在，馬茲提卡才能在神與凡人之間維持持久的秩序。
+          三聖學院維繫著大陸的共同秩序。理事院制訂曆法、監督祭期、審核律法，並在戰亂或災變時提供決策指導。院內學者被尊稱為「理性祭司」，他們以理解引導信仰，手中沒有軍隊，也沒有領土。
         </p>
+        <p>
+          每十年舉行的「羽律朝聖行」象徵理性回歸信仰，提醒學者知識的最終目標是平衡與和諧。在主神沉默、眾靈代言的時代裡，學院負責回答一個所有城邦都關心的問題：<strong>今天是什麼日子，我們該做什麼？</strong>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 2. 學院歷史 ==================== -->
+  <section id="tab-history" class="magic-section">
+    <div class="academy-quote">「我們的學問比學院古老，學院比我們的爭吵年輕。」<br><span style="font-size:0.8em;">—— 總院典藏司入門訓詞</span></div>
+
+    <div class="rule-display-area">
+      <div class="rule-card active">
+        <h3>一、散落的源流｜第一至第三紀元</h3>
+        <ul class="ac-timeline">
+          <li>
+            <span class="ac-when">第一紀元</span>
+            <span class="ac-what">活知時代</span>
+            <p>南部部落的智者以口述傳授獸跡、節氣與草藥，這是後世所稱的生知學。同一時期，帕伊特與遠帕伊特的先民在玄武岩上刻下諸神降臨的記憶。這批碑文中最古老的一組，就是今日總院所藏的<strong>創世石板</strong>。</p>
+          </li>
+          <li>
+            <span class="ac-when">第二紀元</span>
+            <span class="ac-what">石影塔與比例學院</span>
+            <p>羽龍神夸爾特遠去後，知識改由凡人自行探索。帕伊特的航海者在海岸與高原立起石影塔，追蹤潮汐與季風，天律學由此成形。烏爾托斯的學者則從建築、樂曲與物價中找出共通的比例，創立了<strong>比例學院</strong>。</p>
+            <p>南方半島的圖洛姆伊齊也發展出自己的觀星傳統。兩地隔著海灣與未開墾的河谷，學者靠旅商傳遞星表，也曾借高階祭司的「羽行之道」互訪。</p>
+          </li>
+          <li>
+            <span class="ac-when">第二紀元末</span>
+            <span class="ac-what">血色婚禮與斷裂的星表</span>
+            <p>阿莉亞公主的婚禮以屠殺告終，帕伊特與遠帕伊特從此互相猜忌。夸爾特神廟漸次荒廢，羽行之道難以維持，兩地的星表也停止交換。比例學院失去王室供養，學者把典籍抄成多份，分藏於叢林村落。</p>
+            <p>學院至今的規矩「一卷三抄，三地分藏」便始於此時。</p>
+          </li>
+          <li>
+            <span class="ac-when">第三紀元</span>
+            <span class="ac-what">血祭帝國下的學者</span>
+            <p>內克薩爾的石道與驛站帶動了商旅，奇馬爾在位時更與帕伊特、遠帕伊特開通貿易，學者得以隨商隊往來。代價是帝國只看重能服務祭壇的學問。算術用來清點祭品，觀星用來挑選獻祭的日子。</p>
+            <p>這段歷史是學院最不願提起的部分。如今每位學子入院時，都會讀到一份祭品帳冊的抄本，上面的字跡工整，加總分毫不差。</p>
+          </li>
+        </ul>
+      </div>
+
+      <div class="rule-card">
+        <h3>二、災變與創院｜第四紀元至第五紀元初</h3>
+        <ul class="ac-timeline">
+          <li>
+            <span class="ac-when">毀滅預兆的十年</span>
+            <span class="ac-what">無人聽取的紀錄</span>
+            <p>圖洛姆伊齊與烏爾托斯的觀星者都記下了那道懸掛二十晝夜的強光，以及隨後逐年降臨的異象。兩邊的紀錄若能放在一起，或許就能看出規律。直到災變過後，才有人把它們並排攤開。</p>
+          </li>
+          <li>
+            <span class="ac-when">黃金軍團登陸至哀嚎之夜</span>
+            <span class="ac-what">石板入井，星表北渡</span>
+            <p>烏爾托斯首當其衝遭異邦軍隊攻破，學者趕在城破前將創世石板沉入神廟的水井。南方的圖洛姆伊齊則遭巨蟻大軍圍攻，大師<strong>佐奇馬洛克</strong>引發山崩保住城池，自己從此消失。他的弟子揹著星表，隨撤離的老弱婦孺渡過海灣，進入北方的河谷平原。</p>
+          </li>
+          <li>
+            <span class="ac-when">神隱後約第 5 年</span>
+            <span class="ac-what">曆亂之年</span>
+            <p>諸神隱沒，祭司不再收到神諭，各地只能自行推算日子。幾年之內，城邦之間的曆法竟相差九日。同一場祭典辦了兩次，商約因到期日不同而破裂，兩個村落為了誰在凶日動土而流血。使用魔法也越來越不穩定，舊神殿的威信隨之崩解。</p>
+          </li>
+          <li>
+            <span class="ac-when">神隱後約第 8 年</span>
+            <span class="ac-what">合環之議</span>
+            <p>瑪索亞帶著海岸塔群的觀測紀錄，奧蘇特帶著比例學院的算法，亞瑪赫帶著失業祭司們整理的祭儀條文，四方學者在<strong>雙生面容</strong>峭壁下會面。伊札特也來了，又走了。</p>
+            <p>三人爭論了十三天。第十三天，他們發現把觀測、計算與祭儀三份資料疊在一起，錯開的曆法竟能對上。三人在沙地上畫了三個相扣的圓，這就是院徽的由來。</p>
+          </li>
+          <li>
+            <span class="ac-when">神隱後約第 12 年</span>
+            <span class="ac-what">烏爾托斯總院落成</span>
+            <p>創世石板自井中取出，比例學院的舊址擴建為總院，院中的三螺旋塔於數年後完工。奧蘇特在此確立了理事院制度，並堅持必須有一名不屬於三院的人在場。</p>
+          </li>
+          <li>
+            <span class="ac-when">神隱後約第 20 年</span>
+            <span class="ac-what">新曆訂正</span>
+            <p>學院頒布今日通行的神聖曆：十三階段、二十日符，由十尊現存主神與十尊眾靈交錯鎮守。</p>
+            <p>諸神隱沒前的舊曆與此不同，但各地殘卷缺漏嚴重，細節已無從復原。最大的爭議在於是否納入新近飛昇的眾靈：鷹紋的波什特利無人反對，蝰印的霍西特爾卻吵了整整一個神聖年。亞瑪赫最後說服眾人：「不寫下牠的名字，那一天也不會消失，只是再也沒有人知道該提防什麼。」</p>
+          </li>
+        </ul>
+      </div>
+
+      <div class="rule-card">
+        <h3>三、擴張與裂痕｜第五紀元，神隱後約第 25 年至今</h3>
+        <ul class="ac-timeline">
+          <li>
+            <span class="ac-when">約第 25 年</span>
+            <span class="ac-what">佩澤拉克分院</span>
+            <p>新興的佩澤拉克位於毫無天險的平原，急需城防與水利人才，於是撥出眾神殿大神廟北側後方的土地，邀請學院設立分院。首批導師多半是當年自圖洛姆伊齊北撤者的後代，佐奇馬洛克的星表也在此重見天日。</p>
+          </li>
+          <li>
+            <span class="ac-when">約第 31 年</span>
+            <span class="ac-what">圖坎觀星高塔</span>
+            <p>沙漠矮人自災變時與人類並肩作戰後，不再完全避世。矮人工匠協助天律學者，在泰茲卡之家沙漠南端的圖坎城建起觀星高塔，塔身能在烈風中保持穩定，精準追蹤星軌。</p>
+          </li>
+          <li>
+            <span class="ac-when">約第 38 至 40 年</span>
+            <span class="ac-what">比丘烏姆歸環與首次朝聖</span>
+            <p>聖城比丘烏姆的聖院學派原本自成一家，經多年談判才以分院名義加入，條件是保有《羽蛇法典》的解釋權。兩年後，第一次羽律朝聖行自烏爾托斯出發，此後每十年一次，至今已舉行七次。</p>
+          </li>
+          <li>
+            <span class="ac-when">約第 57 年</span>
+            <span class="ac-what">命算案</span>
+            <p>一群計序派學者算出某座城鎮將於特定日子毀於大火，並公開預告。居民恐慌棄城，無人看守的爐火釀成了那場大火。理事院自此立下<strong>「不算人命」</strong>的戒律：學院可以預告天象與災異，不得公布個人或城鎮的死期。計序派至今仍認為，那次的算式並沒有錯。</p>
+          </li>
+          <li>
+            <span class="ac-when">約第 74 年</span>
+            <span class="ac-what">紅摺案</span>
+            <p>總院發現一名導師以研究為名，私下重現心血噬儀，紀錄寫在一冊染紅的摺本裡。那人在審議前夜失蹤，摺本少了七頁。學院因此成立封卷司，將禁忌典籍集中管理，並規定任何一人都不得單獨入庫。</p>
+          </li>
+          <li>
+            <span class="ac-when">現今</span>
+            <span class="ac-what">不該出現的誤差</span>
+            <p>大陸迎來一個世紀的和平，學院的聲望也達到頂點。然而近年圖坎送回的觀測值，開始與推算結果出現極細微的偏差。天律院要求重測，數律院要求重算，神律院則沉默不語。</p>
+            <p>荒野的老薩滿說，他們在夢中聽見了來自彼岸的低語。</p>
+          </li>
+        </ul>
       </div>
 
     </div>
   </section>
 
+  <!-- ==================== 3. 組織架構 ==================== -->
+  <section id="tab-structure" class="magic-section">
+    <div class="rule-display-area">
+      <div class="rule-card active">
+        <h3>🏛️ 整體架構</h3>
+        <div class="ac-org">
+          <div class="ac-node top">理事院 The Council<small>三院首席導師．平衡者．第四空席</small></div>
+          <div class="ac-link"></div>
+          <p class="ac-org-label">三大學院｜決定教什麼、研究什麼</p>
+          <div class="ac-org-row r3">
+            <div class="ac-node">天律院<small>預兆派．秩序派．符兆派</small></div>
+            <div class="ac-node">數律院<small>計序派．均衡派</small></div>
+            <div class="ac-node">神律院<small>聖院學派．祭儀派</small></div>
+          </div>
+          <div class="ac-link"></div>
+          <p class="ac-org-label">六司｜維持學院運作，直屬理事院</p>
+          <div class="ac-org-row r6">
+            <div class="ac-node">曆法司</div>
+            <div class="ac-node">典藏司</div>
+            <div class="ac-node">律議司</div>
+            <div class="ac-node">災異司</div>
+            <div class="ac-node">行走司</div>
+            <div class="ac-node">封卷司</div>
+          </div>
+          <div class="ac-link"></div>
+          <p class="ac-org-label">四地院區｜各設院監一名</p>
+          <div class="ac-org-row r4">
+            <div class="ac-node">烏爾托斯<small>總院</small></div>
+            <div class="ac-node">佩澤拉克<small>應用</small></div>
+            <div class="ac-node">圖坎<small>觀測</small></div>
+            <div class="ac-node">比丘烏姆<small>信仰</small></div>
+          </div>
+        </div>
+        <p>
+          三大學院管學問，六司管事務，院監管地方。三者互不隸屬，都向理事院負責。這套設計讓任何一派都無法獨攬學院，也讓跨院的小事常常需要蓋上三個印。
+        </p>
+      </div>
+
+      <div class="rule-card">
+        <h3>⚖️ 理事院</h3>
+        <p>
+          三位首席導師各有一票，兩票即可通過一般決議。修改曆法、開啟封卷、增設或撤除分院則需要三票一致。
+        </p>
+        <p>
+          <strong>平衡者沒有投票權，但能「懸環」</strong>：宣布一項決議暫緩二十日，期間三院必須重新提出理由。同一議案只能懸環一次。平衡者由三院共同推舉，任期五年，不得連任，人選不能出自三院，歷任多為生知學者、退休詩人或城邦教師。
+        </p>
+        <div class="ac-table-wrap">
+          <table class="ac-table">
+            <thead><tr><th>現任席次</th><th>人物</th><th>立場與處境</th></tr></thead>
+            <tbody>
+              <tr><td>天律首席</td><td>科雅特．守蝕者</td><td>秩序派女性天文學者，一生研究日蝕。她掌握著觀測誤差的完整紀錄，正猶豫該不該公開。</td></tr>
+              <tr><td>數律首席</td><td>梅茲特莉．量塔者</td><td>均衡派建築師，主張學院應多替城邦解決實際問題。她必須不斷約束院內想重啟命算的計序派。</td></tr>
+              <tr><td>神律首席</td><td>特潘．問律者</td><td>出身比丘烏姆的老學者，能背誦整部《羽蛇法典》。他相信諸神並未離開，只是在等人問對問題。</td></tr>
+              <tr><td>平衡者</td><td>伊希塔．無環者</td><td>半身人，長年行走荒野的生知學者。她每次開會都坐在第四空席旁邊的地上，任期只剩一年。</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="rule-card">
+        <h3>🗂️ 直屬六司</h3>
+        <div class="ac-grid">
+          <div class="ac-item">
+            <h5>曆法司</h5>
+            <p>每年推算並頒布<strong>《日籌卷》</strong>，標明二百六十日的日符、侍神與吉凶。天律院提供觀測，數律院覆算，神律院核定侍神，三方用印後才能送出。</p>
+            <p class="ac-meta">各城邦以可可豆、樹皮紙或黑曜石繳納「曆貢」，這是學院最穩定的收入。</p>
+          </div>
+          <div class="ac-item">
+            <h5>典藏司</h5>
+            <p>保管典籍、星表與碑拓，負責「一卷三抄，三地分藏」。司內的抄寫室日夜點燈，也收藏科頓《衰亡編年史》的早期抄本。</p>
+            <p class="ac-meta">外人可付費查閱，或以帶回的新碑拓、新地圖抵償。</p>
+          </div>
+          <div class="ac-item">
+            <h5>律議司</h5>
+            <p>審核城邦送來的律法與盟約，指出互相矛盾或違反禁血祭聖諭的條文。學院只給意見，採不採納由城邦決定；但被公開註記「不合律」的法令，往往沒有商人敢信。</p>
+          </div>
+          <div class="ac-item">
+            <h5>災異司</h5>
+            <p>彙整火山、疫病、洪旱與日蝕的徵兆，向各城邦發出預警。日蝕尤其重要：庫庫爾之眼一旦被遮蔽，黑曜石蝴蝶的星魔便會成群降臨。無月之夜則有少數星魔出沒，司內每月都會提前公布日期。司內也定期測量內克薩爾山谷的大型結界。</p>
+          </div>
+          <div class="ac-item">
+            <h5>行走司</h5>
+            <p>聯繫離院在外的學者，並對外發布委託：護送導師、尋回典籍、探查遺跡、採集樣本。冒險者最常打交道的就是這個單位。</p>
+            <p class="ac-meta">離院學者每年寄回一份見聞，便能保有查閱典籍的資格。</p>
+          </div>
+          <div class="ac-item">
+            <h5>封卷司</h5>
+            <p>看守心血噬儀、星魔契約與死靈術等禁忌典籍。庫門以<strong>四重繩結鎖</strong>封閉，三院與平衡者各自只會解其中一結，結法每年更換。</p>
+            <p class="ac-meta">繩結若曾被動過，纖維的磨痕會留下證據。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="rule-card highlight">
+        <h3>📐 學院的權力與限制</h3>
+        <p><strong>學院沒有軍隊。</strong>院區安全由所在城邦負責，在佩澤拉克，這份工作交給鷹騎士團。</p>
+        <p><strong>學院不擁有土地。</strong>院區由城邦撥借，若城邦收回，學院必須在一個神聖年內遷出。這件事從未發生，但常被拿來談判。</p>
+        <p><strong>導師的身分有雙重歸屬。</strong>依各地習俗，教師（Tlamatimine）屬於城邦的公共財產。學院與城邦因此訂有「借籍約」，導師在任期間不受徵召，也不得洩漏所在城邦的防務。</p>
+        <div class="ac-table-wrap">
+          <table class="ac-table">
+            <thead><tr><th>院規三戒</th><th>由來</th><th>違者</th></tr></thead>
+            <tbody>
+              <tr><td>不算人命</td><td>命算案。不得推算或公布個人與城鎮的死期</td><td>停職，重者除名</td></tr>
+              <tr><td>不以血求知</td><td>夸爾特禁絕血祭的聖諭，以及紅摺案</td><td>除名並交由城邦審判</td></tr>
+              <tr><td>不改舊錄</td><td>曆亂之年。紀錄有誤只能加註，不得塗改</td><td>收回學環，終身不得抄卷</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. 四地院區 ==================== -->
+  <section id="tab-campus" class="magic-section">
+    <div class="rule-display-area">
+      <div class="rule-card active">
+        <span class="school-icon">🐚</span>
+        <h3>烏爾托斯總院｜數律主導</h3>
+        <p>總院建在比例學院的舊址上，最醒目的建築是<strong>三螺旋塔</strong>。三道階梯在塔內盤旋而上，彼此看得見卻從不相交，直到塔頂才匯入理事院的石室。</p>
+        <p>這座城市見證過比例學院的盛世、阿莉亞公主的死，也是黃金軍團最早攻破的城邦。學院保留了一面燒黑的舊牆，學子入院第一天便要從牆前走過。</p>
+        <div class="ac-grid">
+          <div class="ac-item"><h5>創世石板廳</h5><p>位於塔底，石板共十三塊，第十一塊從出井時便有缺角。石板每二十日公開一次，供人拓印。</p></div>
+          <div class="ac-item"><h5>共鳴室</h5><p>以比例建成的圓室，用來研究聲音與結構。羽織工匠偶爾受邀前來，但從不解釋自己唱的是什麼。</p></div>
+          <div class="ac-item"><h5>沉卷井</h5><p>當年藏匿石板的水井，如今乾涸。傳說井底還有東西沒有取上來。</p></div>
+        </div>
+        <p class="ac-meta" style="color:#a89f8d;">院監由數律首席兼任。學子之間流傳，在婚禮季的夜裡獨自登塔，會遇見一對沉默的男女與你同行，但走的永遠是另一道階梯。</p>
+      </div>
+
+      <div class="rule-card">
+        <span class="school-icon">🛶</span>
+        <h3>佩澤拉克分院｜應用技術與軍事工程</h3>
+        <p>分院位於城北，在眾神殿大神廟的後方，冒險者公會就在不遠處。它與城內供一般學生就讀的學校是兩個機構，但許多導師會到那裡兼課。</p>
+        <p>佩澤拉克沒有天險，因此這裡的研究都很實際：運河水閘、城牆角度、投射器射程、疫病隔離。矮人石匠、蛙人船伕與豹貓人斥候都曾受聘講課，是四地院區中族裔最多元的一處。</p>
+        <div class="ac-grid">
+          <div class="ac-item"><h5>水衡場</h5><p>縮小的城市運河模型，用來測試洪水與圍城。學子每年會合力「淹掉」它一次。</p></div>
+          <div class="ac-item"><h5>岩火工坊</h5><p>與矮人合作測試精煉黑曜石。鍛造祕訣仍由矮人保管，學院只能記錄成品的強度。</p></div>
+          <div class="ac-item"><h5>北渡星室</h5><p>存放佐奇馬洛克弟子帶來的星表原件。有幾頁以他本人的筆跡註記，至今無人能解。</p></div>
+        </div>
+        <p class="ac-meta" style="color:#a89f8d;">院監：<strong>達爾格．鑿線者</strong>，沙漠矮人，說話簡短，討厭沒有附圖的報告。冒險者的委託多半由他親自驗收。</p>
+      </div>
+
+      <div class="rule-card">
+        <span class="school-icon">🔭</span>
+        <h3>圖坎分院｜天文觀測與曆法維護</h3>
+        <p>圖坎城位於<strong>泰茲卡之家</strong>沙漠的南端，是一座群山環抱的湖畔綠洲城，北方群山間便是眾神之城特瓦卡的遺跡。分院的<strong>觀星高塔</strong>建在湖岸外的山脊上，避開城中燈火與湖面水氣。</p>
+        <p>這裡的生活日夜顛倒，白天眾人在石室中休息，日落後才開始工作。湖水讓分院不愁飲用，但橫越沙漠的旅商一年只來幾趟，樹皮紙因此比食物更珍貴。</p>
+        <div class="ac-grid">
+          <div class="ac-item"><h5>觀星高塔</h5><p>由沙漠矮人工匠協助設計，塔頂的黑曜石鏡與赤銅觀測器能在烈風中追蹤星軌。</p></div>
+          <div class="ac-item"><h5>蝕鐘</h5><p>一具水鐘，只為日蝕而設。預測日蝕前十三日開始滴水，各城邦據此準備應對星魔。</p></div>
+          <div class="ac-item"><h5>誤差牆</h5><p>每一次觀測與推算的差距都刻在牆上。近年的刻痕越來越密。</p></div>
+        </div>
+        <p class="ac-meta" style="color:#a89f8d;">院監：<strong>奎洛．夜讀者</strong>，已有二十年沒有在白天出過門。他是第一個發現誤差的人，寄出的三封報告卻只有兩封抵達總院。</p>
+      </div>
+
+      <div class="rule-card">
+        <span class="school-icon">🪶</span>
+        <h3>比丘烏姆分院｜信仰研究與神學辯證</h3>
+        <p>聖城比丘烏姆位於整座大陸的最南境，坐落在夸爾特海灣南岸的群山之間，是神律學的核心。這裡的學者與祭司共用同一座庭院，早晨誦經，下午辯論經文是否合理。羽律朝聖行以此為終點。</p>
+        <div class="ac-grid">
+          <div class="ac-item"><h5>法典殿</h5><p>供奉《羽蛇法典》正本。每十年朝聖時才會翻開一次，平時只能閱讀抄本。</p></div>
+          <div class="ac-item"><h5>問答庭</h5><p>任何人都能在此向學者提問，包括農民與孩童。答不出來的問題會被刻在地磚上，等待後人解答。</p></div>
+          <div class="ac-item"><h5>緘默廊</h5><p>紀念打破沉默之誓、以性命勸諫諸神的祭司科頓。走廊內禁止說話。</p></div>
+        </div>
+        <p class="ac-meta" style="color:#a89f8d;">院監：<strong>薩雅爾．奉典者</strong>，聖院學派的代表。她對總院客氣，但從不認為比丘烏姆是「分」院。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. 求學之路 ==================== -->
+  <section id="tab-study" class="magic-section">
+    <div class="rule-display-area">
+      <div class="rule-card active">
+        <h3>🎓 入院</h3>
+        <p>
+          馬茲提卡的孩子十五歲前由家庭與公社教養，十五歲後進入城邦學校就讀五年。學院收的是完成這五年的人，因此新生大多在二十歲上下。族裔、城邦與出身都不設限。
+        </p>
+        <p>入院需要通過「三問」，由三院各出一題：</p>
+        <div class="ac-grid">
+          <div class="ac-item"><h5>天律之問</h5><p>「告訴我今天影子的長度，以及你怎麼知道。」考的是觀察。</p></div>
+          <div class="ac-item"><h5>數律之問</h5><p>一道缺少條件的算題。正確答案是指出題目少了什麼。</p></div>
+          <div class="ac-item"><h5>神律之問</h5><p>「說出一件你相信、卻無法證明的事。」沒有標準答案，但說謊者會被請出去。</p></div>
+        </div>
+        <p>付不起學費的人可以抄卷、搬運或隨隊採集抵償。持有城邦學校教師或離院學者推薦信的人，能免去其中一問。</p>
+      </div>
+
+      <div class="rule-card">
+        <h3>⭕ 學階與學環</h3>
+        <p>每個階段會獲得一枚不同材質的學環，通常穿繩掛在頸上或繫於腕間。</p>
+        <div class="ac-table-wrap">
+          <table class="ac-table">
+            <thead><tr><th>學階</th><th>學環</th><th>年限</th><th>內容</th></tr></thead>
+            <tbody>
+              <tr><td>候學</td><td>繩環</td><td>一個神聖年</td><td>試讀期。三門基礎課都要修，不得選院</td></tr>
+              <tr><td>學子</td><td>陶環</td><td>約兩年</td><td>選定一院，並完成一次完整的田野環</td></tr>
+              <tr><td>執卷</td><td>木環</td><td>兩至三年</td><td>跟隨一名導師，協助研究、抄錄與教學</td></tr>
+              <tr><td>理士</td><td>黑曜石環</td><td>終身</td><td>通過成環答辯。可留院，也可離院行走</td></tr>
+              <tr><td>導師</td><td>赤銅環</td><td>至退休</td><td>由本院推舉、理事院核定，須與所在城邦訂立借籍約</td></tr>
+              <tr><td>首席</td><td>白玉環</td><td>十年</td><td>每院一人，進入理事院。卸任時須歸還玉環</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><strong>成環答辯</strong>由三名考官主持，其中一人必定來自其他學院，專門負責提出反對意見。答辯者必須在答案中指出自己研究的一處缺陷；堅稱毫無缺陷的人從來沒有通過。</p>
+      </div>
+
+      <div class="rule-card">
+        <h3>📅 學年：一個神聖年，二百六十日</h3>
+        <p>學院的作息完全依照神聖曆。每二十日走完一輪日符，稱為一個「課輪」，全年共十三個課輪，分為四環。</p>
+        <div class="ac-table-wrap">
+          <table class="ac-table">
+            <thead><tr><th>學期</th><th>日序</th><th>內容</th></tr></thead>
+            <tbody>
+              <tr><td>講授環</td><td>001–080 日</td><td>集中授課、辯論與背誦</td></tr>
+              <tr><td>田野環</td><td>081–160 日</td><td>離開院區，在自然環境中度過一季，寫下生命記錄</td></tr>
+              <tr><td>研算環</td><td>161–240 日</td><td>回院整理資料、實作與覆算</td></tr>
+              <tr><td>歸環</td><td>241–260 日</td><td>答辯、授環、清理舊稿</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h4 class="sub-title">〈重要日子〉</h4>
+        <div class="ac-table-wrap">
+          <table class="ac-table">
+            <thead><tr><th>日子</th><th>吉凶</th><th>活動</th></tr></thead>
+            <tbody>
+              <tr><td>001日 日輪．啟</td><td>吉</td><td><strong>開環禮</strong>：全院在日出時測量第一道影子，新生領取繩環</td></tr>
+              <tr><td>013日 羽蛇．圓</td><td>吉</td><td><strong>獻卷日</strong>：向夸爾特獻上去年最好的一篇文章，並公開朗讀</td></tr>
+              <tr><td>039日 骨冠．圓</td><td>吉</td><td><strong>先賢祭</strong>：為已故導師點燈，誦讀他們犯過的錯誤</td></tr>
+              <tr><td>081日 日輪．長</td><td>吉</td><td><strong>出牆日</strong>：田野環開始，學子交出所有書卷後離院</td></tr>
+              <tr><td>136日 蝰印．巔</td><td>凶</td><td><strong>閉庫日</strong>：封卷司清點禁庫並更換繩結，全院不得獨行</td></tr>
+              <tr><td>253日 羽蛇．巔</td><td>中</td><td><strong>成環答辯</strong>：對外開放旁聽，常有詩人與商人到場下注</td></tr>
+              <tr><td>260日 淨鷲．圓</td><td>吉</td><td><strong>閉環禮</strong>：授予學環，並焚燒自己寫壞的稿子，稱為「淨稿」</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><strong>每十三日的節奏：</strong>凡是「寂」日，院區停課並盡量不說話，以紀念沉默祭司科頓。凡是「圓」日，則舉辦跨院公開辯論，任何人都能上台，結束後照例開一罈奧克特力，第一滴敬四百兔。</p>
+      </div>
+
+      <div class="rule-card highlight">
+        <h3>🚶 離開學院的人</h3>
+        <p>
+          留在體制內教書的人稱為「教師」或「導師」；離開體制、獨立研究的人，世人通稱為<strong>「學者」</strong>。離開的理由各不相同：有人想親眼看看書中的遺跡，有人與導師決裂，也有人因觸犯三戒而除名。
+        </p>
+        <p>
+          正常離院者保有黑曜石環，稱為「行走學者」，可在四地院區借宿與查閱典籍。遭除名者的學環會被當眾敲裂，不過仍有人把碎片戴在身上，當成另一種榮譽。
+        </p>
+        <div class="ac-play">
+          <strong>與學者職業的對應：</strong>選擇天律學、神律學或數律學專攻，代表角色曾在學院受過正式訓練，通常是離院的理士，或出外歷練的執卷。選擇生知學則不必有學院背景，可能是自學者、部落智者，或從未通過三問的人。
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. 生知學 ==================== -->
   <section id="tab-vitalogy" class="magic-section">
     <div class="rule-display-area">
       <div class="rule-card highlight">
         <span class="school-icon">🌱</span>
-        <h3>生知學 Vitalogy</h3>
+        <h3>生知學 Vitalogy｜第四環</h3>
         <div class="school-quote">「若理性源於觀察，那觀察的起點，必是生命本身。」</div>
-        
+
         <h4 class="sub-title">〈起源與信念〉</h4>
-        <p>
-          生知學是三聖學出現之前最古老的知識體系，起源於馬茲提卡南部部落的口述傳統。早期智者認為，真正的智慧來自生命本身，而非文字記錄。他們以「活知」為信條，主張唯有親歷、觀察與痛苦才能獲得理解。狩獵、耕作與疾病都是教課書，風、雨與火是教師。這種源自生活的知識後來被稱為「生知學」，意指「由生命所生的學問」。
-        </p>
+        <p>生知學是三聖學出現之前最古老的知識體系，起源於馬茲提卡南部部落的口述傳統。早期智者認為，真正的智慧來自生命本身。他們以「活知」為信條，主張唯有親歷、觀察與痛苦才能獲得理解。狩獵、耕作與疾病都是教科書，風、雨與火是教師。這種源自生活的知識後來被稱為「生知學」，意指「由生命所生的學問」。</p>
 
         <h4 class="sub-title">〈教義與實踐〉</h4>
-        <p>
-          生知學拒絕抽象理論，強調經驗與體驗的重要。智者在叢林與山谷間教導弟子觀察獸跡、辨識氣味與節氣，並從自然互動中領悟秩序。知識被視為一種呼吸的行為，而非書本的內容。三聖學院成立後，學者將生知學的理念融入課程，設立「田野實修」與「生命記錄」課程。學生必須在自然環境中度過一季，以體驗理性與生命的共鳴。
-        </p>
+        <p>生知學拒絕抽象理論，強調經驗與體驗的重要。智者在叢林與山谷間教導弟子觀察獸跡、辨識氣味與節氣，並從自然互動中領悟秩序。三聖學院成立後，將生知學的理念融入課程，設立「田野實修」與「生命記錄」。每位學子都必須在自然環境中度過一季，這就是每年的田野環。</p>
+
+        <h4 class="sub-title">〈在學院中的位置〉</h4>
+        <p>生知學沒有院舍、沒有首席，也不授學環，在理事院只有那張第四空席。它的影響卻無處不在：田野環由受邀的生知智者帶隊，學院稱他們為「牆外師」。平衡者一職也多由生知學者出任。</p>
+        <p>牆外師的身分五花八門，可能是老獵人、浮田農民、接生婆，或是醫道薩滿。他們只有一條共同規矩：學子受傷時先問他學到什麼，再幫他包紮。</p>
 
         <h4 class="sub-title">〈學派與影響〉</h4>
-        <p>
-          雖然生知學缺乏嚴謹體制，但其影響深遠。許多薩滿、醫者與探險家皆被視為其傳人。他們以故事與符號記錄知識，成為馬茲提卡最早的教育形式。三聖學者將其尊為「理性之母學」，認為理性若脫離生命，終將枯竭。生知學提醒人們：學問的根源並非書本，而是呼吸與感受。它象徵著人類對世界最原始也最真誠的理解。
-        </p>
+        <p>雖然生知學缺乏嚴謹體制，但影響深遠。許多薩滿、醫者與探險家皆被視為其傳人。他們以故事與符號記錄知識，成為馬茲提卡最早的教育形式。三聖學者將其尊為「理性之母學」，認為理性若脫離生命，終將枯竭。</p>
 
-        <div class="school-footer-quote">
-          「文字不會教會你如何生存，唯有飢餓與雨水能。」 —— 伊札特．長行者，《行於生命之書》
-        </div>
+        <h4 class="sub-title">〈伊札特之後〉</h4>
+        <p>伊札特．長行者離開合環之議後，獨自走遍大陸，晚年口述《行於生命之書》，由不同的人在不同的地方記下，所以沒有兩本內容完全相同。典藏司曾想編出定本，最後決定把每一本都收下。</p>
+
+        <div class="ac-play"><strong>學者專攻：</strong>生知學為通用專攻，不需學院出身。強化一項智力核心技能，並能從失敗的檢定中取得技能提升標記。</div>
+        <div class="school-footer-quote">「文字不會教會你如何生存，唯有飢餓與雨水能。」 —— 伊札特．長行者，《行於生命之書》</div>
       </div>
     </div>
   </section>
 
+  <!-- ==================== 7. 天律學 ==================== -->
   <section id="tab-celestonomy" class="magic-section">
     <div class="rule-display-area">
       <div class="rule-card active">
         <span class="school-icon">✨</span>
-        <h3>天律學 Celestonomy</h3>
+        <h3>天律學 Celestonomy｜天律院</h3>
         <div class="school-quote">「當夜空被第一顆恆星劃破時，人們學會了數算時間，也學會了仰望。」</div>
-        
+
         <h4 class="sub-title">〈起源與信念〉</h4>
-        <p>
-          天律學起源於帕伊特早期的航海文明。最初的觀星者為了追蹤潮汐與季風，在海岸與高原上建立了「石影塔」，記錄星辰與太陽的運行。這些塔最終形成了天律學的雛形。隨著曆法的出現與農業的穩定，觀星者開始意識到星辰的週期性蘊含某種更高秩序的力量。天律學由此誕生，並逐步形成一套以「觀測」為核心的信念：唯有理解天體的軌跡，才能理解神祉創造世界的邏輯。
-        </p>
+        <p>天律學起源於帕伊特早期的航海文明。最初的觀星者為了追蹤潮汐與季風，在海岸與高原上建立了「石影塔」，記錄星辰與太陽的運行。隨著曆法的出現與農業的穩定，觀星者開始意識到星辰的週期性蘊含某種更高秩序的力量。天律學由此誕生，並逐步形成一套以「觀測」為核心的信念：唯有理解天體的軌跡，才能理解神祇創造世界的邏輯。</p>
 
         <h4 class="sub-title">〈教義與實踐〉</h4>
-        <p>
-          天律學者主張「觀測即信仰」。他們相信神祉並非以奇蹟干預凡世，而是透過天體的運行揭示法則。每一次日蝕、流星或風暴，皆是宇宙秩序的回聲。學派成員花費數十年研究恆星移動的微小偏差，並以此預測季節、氣候與祭典時序。對天律學者而言，祈禱的形式不是言語，而是紀錄與理解。他們在圖坎沙漠中建立了「觀星高塔」，由矮人工匠協助設計，能在烈風中精準追蹤星軌，成為理性信仰的象徵。
-        </p>
+        <p>天律學者主張「觀測即信仰」。他們相信神祇透過天體的運行揭示法則，每一次日蝕、流星或風暴，皆是宇宙秩序的回聲。學派成員花費數十年研究恆星移動的微小偏差，並以此預測季節、氣候與祭典時序。對天律學者而言，祈禱的形式就是紀錄與理解。</p>
 
-        <h4 class="sub-title">〈學派與影響〉</h4>
-        <p>
-          隨著學派擴張，天律學分為三支：主張星象決定命運的「預兆派」、強調理性觀測的「秩序派」、以及試圖將天象與神學結合的「符兆派」。三派理念時有爭論，但共同奠定了馬茲提卡的曆法學、航海學與氣候學。天律學者的研究使城邦能在乾季與雨季間精確安排農耕，並推動了早期的天象儀器與金屬觀測鏡的製作。時至今日，天律學仍是理性信仰的基礎之一，代表人類仰望星空的求知之心。
-        </p>
+        <h4 class="sub-title">〈太陽、日蝕與星魔〉</h4>
+        <p>天律院最沉重的責任是預測日蝕。古老天律記載，只要庫庫爾之眼照耀大地，惡魔之女伊察帕普羅特爾與她的星魔便不得降臨。無月之夜會讓少數星魔有機可乘，日蝕則會讓牠們成群湧現。因此每一次推算都關乎人命：早報一日，城邦徒勞戒備；晚報一日，便可能賠上整座城鎮。</p>
 
-        <div class="school-footer-quote">
-          「星辰無言，卻循其軌；理解天道者，方能理解命運。」 —— 瑪索亞．光觀者，《天體秩序論》
+        <h4 class="sub-title">〈三派〉</h4>
+        <div class="ac-grid">
+          <div class="ac-item"><h5>預兆派</h5><p>相信星象決定命運。負責《日籌卷》中的吉凶註記，最受民眾歡迎，也最常被同僚質疑。</p></div>
+          <div class="ac-item"><h5>秩序派</h5><p>只承認能重複觀測的結果。目前掌握首席之位，圖坎分院幾乎全是他們的人。</p></div>
+          <div class="ac-item"><h5>符兆派</h5><p>嘗試將天象與神學結合，與神律院往來密切。他們認為誤差本身可能就是訊息。</p></div>
         </div>
+
+        <h4 class="sub-title">〈課程與著作〉</h4>
+        <p>主要課程有影測、星圖、潮汐與航海、氣候徵兆、蝕算。代表著作為瑪索亞的《天體秩序論》，以及由歷代觀測者接力書寫、永遠沒有結尾的《圖坎夜錄》。三派雖時有爭論，但共同奠定了馬茲提卡的曆法學、航海學與氣候學，也推動了天象儀器與金屬觀測鏡的製作。</p>
+
+        <div class="ac-play"><strong>學者專攻：</strong>天律學者可在長休時觀看星象，捕捉「星律」，將一次失敗的檢定改為成功。</div>
+        <div class="school-footer-quote">「星辰無言，卻循其軌；理解天道者，方能理解命運。」 —— 瑪索亞．光觀者，《天體秩序論》</div>
       </div>
     </div>
   </section>
 
+  <!-- ==================== 8. 數律學 ==================== -->
   <section id="tab-numeronomy" class="magic-section">
     <div class="rule-display-area">
       <div class="rule-card active">
         <span class="school-icon">📐</span>
-        <h3>數律學 Numeronomy</h3>
+        <h3>數律學 Numeronomy｜數律院</h3>
         <div class="school-quote">「神以數創世，凡人以數理解神。」</div>
 
         <h4 class="sub-title">〈起源與信念〉</h4>
-        <p>
-          數律學興起於帕伊特的烏拉托斯城，是三聖學體系的理性核心。最早的學者發現，不論是建築結構、樂曲節奏還是貿易價格，皆能以比例與數列解釋。這使他們相信：神在創世時以「數」作為秩序之語。於是，一群數學與哲學兼修的學者建立了「比例學院」，致力於尋找萬物之間的幾何平衡。他們稱自己為「秩序的抄錄者」，視理解數律為模仿神的創造行為。
-        </p>
+        <p>數律學興起於帕伊特的烏爾托斯城，是三聖學體系的理性核心。最早的學者發現，不論是建築結構、樂曲節奏還是貿易價格，皆能以比例與數列解釋。這使他們相信：神在創世時以「數」作為秩序之語。於是，一群數學與哲學兼修的學者建立了「比例學院」，致力於尋找萬物之間的幾何平衡。他們稱自己為「秩序的抄錄者」，視理解數律為模仿神的創造行為。</p>
 
         <h4 class="sub-title">〈教義與實踐〉</h4>
-        <p>
-          數律學者主張萬物可被計算。凡存在於世界的現象，無論自然、社會或精神，皆可化為可測量的關係。他們研究黃金比例、振動頻率與城市幾何，並認為理性的精確是對神最崇高的敬意。學派內部分為兩大流派：「計序派」相信透過完備的方程，人類能最終預測命運；「均衡派」則主張數字只是理解神意的象徵，而非掌控世界的工具。兩派雖爭辯不休，但其辯論推動了邏輯學與工程學的成熟。
-        </p>
+        <p>數律學者主張萬物可被計算。凡存在於世界的現象，無論自然、社會或精神，皆可化為可測量的關係。他們研究黃金比例、振動頻率與城市幾何，並認為理性的精確是對神最崇高的敬意。</p>
 
-        <h4 class="sub-title">〈學派與影響〉</h4>
-        <p>
-          烏拉托斯城因此成為馬茲提卡的科技中心。數律學者設計的建築以比例聞名，其三螺旋塔即為象徵。學派的理論推動了曆法改革、貿易制度與城邦防禦，甚至影響到軍事陣形與宗教儀式的佈局。對他們而言，混沌並非無序，而是尚未解出的方程。雖然薩滿與神律學者常指責他們「試圖計算神」，但數律學者堅信理解不等於僭越。正如奧蘇特．計序者所言：「秩序是神留下的最明確印記。」
-        </p>
-
-        <div class="school-footer-quote">
-          「萬物皆有結構，混沌只是尚未被看見的秩序。」 —— 奧蘇特．計序者，《秩序的幾何》
+        <h4 class="sub-title">〈兩派〉</h4>
+        <div class="ac-grid">
+          <div class="ac-item"><h5>計序派</h5><p>相信透過完備的方程，人類能最終預測命運。命算案後受到嚴格約束，部分成員私下仍在計算，並稱之為「練習」。</p></div>
+          <div class="ac-item"><h5>均衡派</h5><p>主張數字只是理解神意的象徵。他們多從事建築、水利與貿易制度，是城邦最樂意聘請的人。</p></div>
         </div>
+
+        <h4 class="sub-title">〈聲音的算式〉</h4>
+        <p>數律院長年研究兩種工匠祕術：羽織工匠的「虹韻」，以及獸刻工匠的「骨鳴」。兩者一個出自神授，一個竊自祭壇，卻都依靠特定頻率與結構產生作用。數律學者視之為「萬物皆有數」的最佳證據。</p>
+        <p>工匠們並不領情。羽織工匠認為虹韻不該被寫在紙上，獸刻工匠則說，這門技藝是先人在哀嚎之夜拿命從祭壇上換來的，不該供穿長袍的人抄錄。</p>
+
+        <h4 class="sub-title">〈課程與影響〉</h4>
+        <p>主要課程有比例、曆算、結構、聲學、市易與陣形。學派的理論推動了曆法改革、貿易制度與城邦防禦，甚至影響到軍事陣形與宗教儀式的佈局。代表著作為奧蘇特的《秩序的幾何》。雖然薩滿與神律學者常指責他們「試圖計算神」，數律學者仍堅信理解不等於僭越。正如奧蘇特所言：「秩序是神留下的最明確印記。」</p>
+
+        <div class="ac-play"><strong>學者專攻：</strong>數律學者能測算戰場站位，直接安排一輪中所有人的先攻順序。這套技巧源自佩澤拉克分院的陣形課。</div>
+        <div class="school-footer-quote">「萬物皆有結構，混沌只是尚未被看見的秩序。」 —— 奧蘇特．計序者，《秩序的幾何》</div>
       </div>
     </div>
   </section>
 
+  <!-- ==================== 9. 神律學 ==================== -->
   <section id="tab-theonomy" class="magic-section">
     <div class="rule-display-area">
       <div class="rule-card active">
         <span class="school-icon">🔥</span>
-        <h3>神律學 Theonomy</h3>
+        <h3>神律學 Theonomy｜神律院</h3>
         <div class="school-quote">「若宇宙有法，則神必在其律中；理解律者，乃是理解神的第一步。」</div>
 
         <h4 class="sub-title">〈起源與信念〉</h4>
-        <p>
-          神律學誕生於宗教權威崩解的年代。當舊神殿的祭司失去信眾信任，一群理性派學者提出新論：神蹟並非違反自然，而是運行於更高層次的法則之中。這場思想革命讓信仰走出盲目崇拜，進入理性研究的時代。神律學者相信神祉在創世時立下「律」，而所有現象──從河川流向到人心動盪──皆受此律支配。研究神學即是研究秩序本身。
-        </p>
+        <p>神律學誕生於宗教權威崩解的年代。諸神隱沒之後，舊神殿的祭司失去信眾信任，一群理性派學者提出新論：神蹟運行於更高層次的法則之中，並未違反自然。這場思想革命讓信仰走出盲目崇拜，進入理性研究的時代。神律學者相信神祇在創世時立下「律」，而所有現象，從河川流向到人心動盪，皆受此律支配。研究神學即是研究秩序本身。</p>
 
         <h4 class="sub-title">〈教義與實踐〉</h4>
-        <p>
-          神律學將信仰化為推理。祭儀不再是單純的祈禱，而是依據精確公式與符文結構執行。著名的《羽蛇法典》記錄了神祉等階與律令的數學化形式，被視為理性神學的聖典。神律學者以符號、幾何與天象為工具，模擬神意運行的圖式。他們主張：「人不可成神，但可理解神的法則。」這種信念讓他們在馬茲提卡南部建立起學術與宗教並行的體系。
-        </p>
+        <p>神律學將信仰化為推理。祭儀依據精確公式與符文結構執行，由此推演神祇的回應。著名的《羽蛇法典》記錄了神祇等階與律令的數學化形式，被視為理性神學的聖典。神律學者以符號、幾何與天象為工具，模擬神意運行的圖式。他們主張：「人不可成神，但可理解神的法則。」</p>
 
-        <h4 class="sub-title">〈學派與影響〉</h4>
-        <p>
-          比丘烏姆聖城是神律學的核心。當地的聖院學派將三聖理論融合為「羽蛇法典學」，試圖在數理與信仰間尋找統一。每十年一次的「羽律朝聖行」象徵理性對信仰的朝覲。雖然薩滿與神律學者理念對立──前者以靈性理解神，後者以理性推演神──但兩者最終形成共治。神律學的出現使馬茲提卡的宗教由感性走向理性，也奠定了現代祭儀體系的基礎。
-        </p>
-
-        <div class="school-footer-quote">
-          「神蹟不是違反自然的奇蹟，而是自然在更高層次中運行的秩序。」 —— 亞瑪赫．奎奧提爾，《羽蛇之法論》
+        <h4 class="sub-title">〈沉默時代的神學〉</h4>
+        <p>主神不再回應，凡人如今多透過眾靈獲得庇佑。神律院因此面對一個前人不曾遇過的問題：眾靈是在轉述主神的意思，還是在說自己的話？院內為此分成兩派。</p>
+        <div class="ac-grid">
+          <div class="ac-item"><h5>聖院學派</h5><p>以比丘烏姆為中心，將三聖理論融合為「羽蛇法典學」。他們認為律本身完備，眾靈只是執行者。</p></div>
+          <div class="ac-item"><h5>祭儀派</h5><p>成員多在各地走訪村落，記錄對眾靈的祭法與禁忌。他們發現同一位眾靈在不同村子有不同脾氣，因此主張每位眾靈各有其律。</p></div>
         </div>
+
+        <h4 class="sub-title">〈如何研究黑暗的神〉</h4>
+        <p>札爾特克、霍西特爾與科阿特利庫都在神律院的研究範圍內。院規允許閱讀、比較與推演，禁止任何實際操作。學子修習這門課前，必須先到緘默廊站滿一整天。</p>
+
+        <h4 class="sub-title">〈與薩滿的共治〉</h4>
+        <p>薩滿以靈性感受神，神律學者以理性推演神，兩方長年互相看不順眼。真正需要辦祭典時，卻總是由學者決定時辰與流程，由薩滿主持儀式。這種分工後來成為各地慣例，也奠定了現代祭儀體系的基礎。</p>
+        <p>主要課程有法典、祭儀結構、神話校勘、眾靈誌與辯證。代表著作為亞瑪赫的《羽蛇之法論》。</p>
+
+        <h4 class="sub-title">〈羽律朝聖行〉</h4>
+        <p>每十年一次，隊伍自烏爾托斯出發，先到雙生面容憑弔合環之議，再經佩澤拉克，橫越泰茲卡之家沙漠抵達圖坎，最後沿西岸南下、穿過查普萊勒叢林，抵達比丘烏姆，在法典殿翻開《羽蛇法典》正本。三位首席必須全程步行，沿途不得以身分要求優待，途中任何人的提問都必須回答。</p>
+
+        <div class="ac-play"><strong>學者專攻：</strong>神律學者可在神廟、祭壇等場所推演當地法則，於大失敗時「引用神律」重新擲骰。</div>
+        <div class="school-footer-quote">「神蹟不是違反自然的奇蹟，而是自然在更高層次中運行的秩序。」 —— 亞瑪赫．奎奧提爾，《羽蛇之法論》</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 10. 外務與傳聞 ==================== -->
+  <section id="tab-world" class="magic-section">
+    <div class="rule-display-area">
+      <div class="rule-card active">
+        <h3>🤝 學院與各方的關係</h3>
+        <div class="ac-table-wrap">
+          <table class="ac-table">
+            <thead><tr><th>對象</th><th>往來</th><th>摩擦</th></tr></thead>
+            <tbody>
+              <tr><td>城邦學校</td><td>學院的主要生源，也聘請導師兼課</td><td>教師屬於城邦，優秀者被學院挖走時，城邦會要求補償</td></tr>
+              <tr><td>詩人</td><td>學院推算日子，詩人在黎明誦唱頌神曲。兩者共同守護神聖曆</td><td>詩人認為學院把日子算得太乾，學院認為詩人改了太多歌詞</td></tr>
+              <tr><td>薩滿</td><td>共同主持祭典，也合作研究不穩定的魔法</td><td>源術者的力量不經神座，現有理論無法解釋，雙方都覺得對方在迴避問題</td></tr>
+              <tr><td>工匠</td><td>合作建造儀器、測試結構</td><td>虹韻與骨鳴是否該被記錄成文字</td></tr>
+              <tr><td>旅商</td><td>運送典籍與《日籌卷》，並回報沿途見聞</td><td>有人搶在頒布前倒賣吉凶消息</td></tr>
+              <tr><td>騎士團</td><td>鷹騎士守衛院區，豹騎士提供蝰手獸的觀察紀錄</td><td>騎士團想要陣形研究，學院不願成為軍師</td></tr>
+              <tr><td>沙漠矮人</td><td>協助建造高塔與儀器，部分矮人任教</td><td>特瓦卡遺跡雖已標上地圖，矮人仍不肯透露地底密道的入口</td></tr>
+              <tr><td>冒險者</td><td>行走司經由公會發布委託</td><td>冒險者交回的石板常常少了一角，並堅稱原本就是這樣</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="rule-card">
+        <h3>🎒 冒險者能從學院得到什麼</h3>
+        <div class="ac-grid">
+          <div class="ac-item"><h5>鑑定與翻譯</h5><p>古文字、碑拓、不明器物。若物品具有研究價值，學院會願意收購或免費鑑定。</p></div>
+          <div class="ac-item"><h5>查閱典籍</h5><p>需要保證人、費用或一份新的資料。封卷司的藏書不在此列。</p></div>
+          <div class="ac-item"><h5>擇日諮詢</h5><p>請曆法司挑選適合出發、動土或立約的日子。他們只告訴你吉凶，不保證結果。</p></div>
+          <div class="ac-item"><h5>行走司委託</h5><p>護送導師進行田野環、尋回失竊抄本、測量遺跡、替觀星塔運送補給。</p></div>
+        </div>
+      </div>
+
+      <div class="rule-card">
+        <h3>🗣️ 院內三大論戰</h3>
+        <div class="ac-grid">
+          <div class="ac-item"><h5>誤差從何而來？</h5><p>天律院說是儀器，數律院說是算法，符兆派說是太陽本身。沒有人想先說出「庫庫爾之眼」這幾個字。</p></div>
+          <div class="ac-item"><h5>該不該幫助諸神回來？</h5><p>上一次諸神親臨，大陸險些碎裂。有人主張趁現在找出防備之法，有人認為那等於背棄信仰。</p></div>
+          <div class="ac-item"><h5>源術算不算學問？</h5><p>源術者直接從自然汲取力量，既不祈禱也不計算。學院是否該為他們設立第四院，已經吵了三十年。</p></div>
+        </div>
+      </div>
+
+      <div class="rule-card highlight">
+        <h3>🌑 傳聞</h3>
+        <p>以下說法在學子與酒館之間流傳，院方從未承認。</p>
+        <ul style="line-height:1.95; color:#ddd;">
+          <li>紅摺缺少的七頁並未銷毀，有人在黑市見過其中一頁的抄本。</li>
+          <li>創世石板第十一塊的缺角，刻的是「偉大天空之家」最後停泊的方位。</li>
+          <li>佐奇馬洛克星表上那些無人能解的註記，近年又多了一行，墨跡是新的。</li>
+          <li>舊曆並非自然失傳，各地殘卷上的刮痕，用的是同一種工具。</li>
+          <li>封卷司去年更換繩結時，發現其中一結早已被解開過，又以幾乎相同的手法重新繫好。</li>
+          <li>第四張空席偶爾會有餘溫。</li>
+        </ul>
       </div>
     </div>
   </section>

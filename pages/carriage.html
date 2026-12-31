@@ -113,7 +113,7 @@
         <div style="margin-bottom: 20px;">
           <h4>飼料需求</h4>
           <p>
-            坐騎需要吃東西才能有力氣拉車。如果周圍有綠色植被，大多數坐騎都能靠吃草維持生命。坐騎每天至少需要花<strong>一班時間 (Short Rest)</strong> 吃草。
+            坐騎需要吃東西才能有力氣拉車。如果周圍有綠色植被，大多數坐騎都能靠吃草維持生命。坐騎每天至少需要花<strong>一班時間</strong> 吃草。
             若無植被，則每天需要消耗乾草或其他飼料。若坐騎超過兩天沒進食，將力竭而無法拉車。
           </p>
         </div>
@@ -142,10 +142,10 @@
           <table class="vehicle-stats">
             <thead><tr><th>稀有度</th><th>價格</th><th>知識需求</th><th>說明</th></tr></thead>
             <tbody>
-              <tr><td>常見</td><td class="cost-tag">10 GP</td><td>—</td><td>一般車坊可得</td></tr>
-              <tr><td>進階</td><td class="cost-tag">25 GP</td><td>工藝 10+ / 祕聞 10+</td><td>城市工匠公會</td></tr>
-              <tr><td>稀有</td><td class="cost-tag">60 GP</td><td>工藝 14+ / 祕聞 12+</td><td>含符紋與魔法結構</td></tr>
-              <tr><td>傳說</td><td class="cost-tag">120 GP</td><td>工藝 16+ & 祕聞 14+</td><td>任務獎勵為主</td></tr>
+              <tr><td>常見</td><td class="cost-tag">10 ◎</td><td>—</td><td>一般車坊可得</td></tr>
+              <tr><td>進階</td><td class="cost-tag">25 ◎</td><td>工藝 10+ / 祕聞 10+</td><td>城市工匠公會</td></tr>
+              <tr><td>稀有</td><td class="cost-tag">60 ◎</td><td>工藝 14+ / 祕聞 12+</td><td>含符紋與魔法結構</td></tr>
+              <tr><td>傳說</td><td class="cost-tag">120 ◎</td><td>工藝 16+ & 祕聞 14+</td><td>任務獎勵為主</td></tr>
             </tbody>
           </table>
         </div>
@@ -168,9 +168,9 @@
           <table class="vehicle-stats">
             <thead><tr><th>對象</th><th>材料費</th><th>工費(委託)</th><th>工藝需求</th><th>時間</th></tr></thead>
             <tbody>
-              <tr><td>小型底盤</td><td>8 GP</td><td>5 ◎</td><td>10+</td><td>3 天</td></tr>
-              <tr><td>中型底盤</td><td>15 GP</td><td>10 ◎</td><td>12+</td><td>5 天</td></tr>
-              <tr><td>大型底盤</td><td>25 GP</td><td>15 ◎</td><td>14+</td><td>7 天</td></tr>
+              <tr><td>小型底盤</td><td>8 ◎</td><td>5 ◎</td><td>10+</td><td>3 天</td></tr>
+              <tr><td>中型底盤</td><td>15 ◎</td><td>10 ◎</td><td>12+</td><td>5 天</td></tr>
+              <tr><td>大型底盤</td><td>25 ◎</td><td>15 ◎</td><td>14+</td><td>7 天</td></tr>
               <tr><td>普通設施</td><td>價 ×0.8</td><td>價 ×0.5</td><td>12+</td><td>2 天</td></tr>
               <tr><td>特殊設施</td><td>價 ×1</td><td>價 ×1</td><td>14+ / 祕聞 12+</td><td>3–4 天</td></tr>
             </tbody>
@@ -214,7 +214,7 @@
       <div class="rule-card">
         <h3>🐾 坐騎概述</h3>
         <p>
-          坐騎決定了馬車的移動速度與牽引能力。不同種類的坐騎不可混搭。大多數坐騎在野外可透過放牧（Short Rest）自行覓食，但在荒地或酷寒地區需額外準備飼料。
+          坐騎決定了馬車的移動速度與牽引能力。不同種類的坐騎不可混搭。大多數坐騎在野外可透過放牧自行覓食，但在荒地或酷寒地區需額外準備飼料。
         </p>
       </div>
 
@@ -502,7 +502,7 @@
                     data-desc="使用巨型甲蟲或火蟻的外殼包覆車體，這種材質輕盈且極度耐熱。">
                   <span style="border-bottom:1px dashed #aaa; cursor:pointer;">蟲甲底盤 (Chitin)</span>
                 </td>
-                <td> + 5</td>
+                <td> + 10</td>
                 <td>
                   <strong>耐熱外殼：</strong>馬車與內部乘客對抗「酷熱」狀態有優勢。
                   <br>馬車 HP 上限 <strong>+10</strong>。
@@ -532,7 +532,7 @@
           <li><strong>唯一性：</strong>每輛馬車的底盤同時只能擁有一種「強化改裝」。</li>
           <li><strong>工藝需求：</strong>進行強化改裝需要尋找專業工匠。</li>
           <li><strong>改裝時間：</strong>通常需要5-10天的工作時間。</li>
-          <li><strong>更換與移除：</strong>改裝其他強化類型需先拆除舊部件，耗時 1 天並支付 10 ◎ 工料。<br>若使用「鍛造間」模組打造，可進行一次工藝檢定：成功減半費用，極成功可保留舊材料；失敗則延長 1 日。</li>
+          <li><strong>更換與移除：</strong>改裝其他強化類型需先拆除舊部件，耗時 1 天並支付 10 ◎ 工料。<br>若使用「工作坊」模組打造，可進行一次工藝檢定：成功減半費用，大成功可保留舊材料；失敗則延長 1 日。</li>
         </ul>
       </div>
 
@@ -639,12 +639,12 @@
               <tr>
                 <td>舞台 (Stage)</td>
                 <td class="cost-tag">50</td><td>6</td>
-                <td><strong>巡演平台：</strong>表演與說服檢定獲得優勢。適合吟遊詩人或政客。</td>
+                <td><strong>巡演平台：</strong>表演與遊說檢定獲得優勢。適合詩人或政客。</td>
               </tr>
               <tr>
                 <td>雨林集水槽 (Rain Catcher)</td>
                 <td class="cost-tag">8</td><td>1</td>
-                <td><strong>水資源：</strong>在熱帶或雨季每日自動收集 5 單位淡水。</td>
+                <td><strong>水資源：</strong>在熱帶或雨季每日自動收集 5 份水。</td>
               </tr>
               <tr>
                 <td>飼鴿所 (Dovecote)</td>
@@ -654,7 +654,7 @@
               <tr>
                 <td>強固木箱 (Strongbox)</td>
                 <td class="cost-tag">12</td><td>3</td>
-                <td><strong>保安：</strong>防火鎖定容器。耐久 30，AC 15。適合存放貴重品。</td>
+                <td><strong>保安：</strong>防火鎖定容器。耐久 30，AR 15。適合存放貴重品。</td>
               </tr>
               <tr>
                 <td class="popup-trigger" 
@@ -664,7 +664,7 @@
                   <span style="border-bottom:1px dashed #aaa; cursor:pointer;">💧 沙濾水器 (Sand Filter)</span>
                 </td>
                 <td class="cost-tag">8</td><td>1</td>
-                <td><strong>沙漠水源：</strong>每日自產 4 單位淡水。節水設備。</td>
+                <td><strong>沙漠水源：</strong>每日自產 4 份水。節水設備。</td>
               </tr>
               <tr>
                 <td class="popup-trigger" 
@@ -826,7 +826,7 @@
                   
                 </td>
                 <td class="cost-tag">3</td>
-                <td>可攜水量 +10 單位</td>
+                <td>可攜水量 +10 份</td>
                 <td>長途沙漠必備，掛於車側不佔內部空間。</td>
               </tr>
             </tbody>
@@ -962,6 +962,7 @@
     <div class="rule-card highlight" style="margin-bottom: 30px;">
       <h3>飼料 <span class="maz-badge" style="background:var(--gold); color:#000;">馬茲提卡</span></h3>
       <p style="font-size: 0.9rem; color: #aaa;">在馬茲提卡，維持座騎的體力與忠誠至關重要。不同生物偏好不同食材，正確的餵食能顯著提升冒險效率。所有效果以 <strong>5 單位</strong>為基礎進行計算。</p>
+      <p style="font-size: 0.9rem; color: #aaa;">此處價格為車坊販售的加工濃縮飼料，由大量食材製成，耐放且飽足，因此比市集的單顆食材昂貴許多。</p>
     </div>
 
     <h4 class="section-title" style="color:var(--jade); border-bottom: 1px solid rgba(201,163,90,0.3); padding-bottom: 5px;">--- 草食性飼料 (Herbivore Feed) ---</h4>

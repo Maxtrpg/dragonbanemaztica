@@ -268,7 +268,7 @@
         <li><strong>急救</strong>：用<strong>醫療</strong>技能拯救 HP 歸零且瀕死的人。</li>
         <li><strong>鼓舞</strong>：用<strong>遊說</strong>技能鼓舞 HP 歸零的人繼續戰鬥。</li>
         <li><strong>破門</strong>：門受到一定傷害即可被打破。</li>
-        <li><strong>開鎖</strong>：用<strong>巧手</strong>技能進行開鎖。沒有開鎖器會有劣勢。</li>
+        <li><strong>開鎖</strong>：用<strong>巧手</strong>技能解開繩結鎖。沒有解繩錐會有劣勢。若遇到罕見的鋼鐵鎖，則必須使用鋼鐵開鎖工具。</li>
         <li><strong>使用物品</strong>：使用藥水或 2 米內的其他物品。</li>
         <li><strong>啟動能力</strong>：使用天生或英雄能力。</li>
         <li><strong>施法</strong>：施法通常需要一個動作。包括戲法。有些為反應，有些則花更多時間。</li>
@@ -432,7 +432,7 @@
 
       <div id="melee-fumble" class="combat-sub-content text-block">
         <h2>近戰大失敗 (1D20) <span class="tag-badge">房規調整</span></h2>
-        <p>當攻擊檢定擲出 <strong>1 (大失敗)</strong> 時，擲 1D20 查看發生了什麼悲劇：</p>
+        <p>當攻擊檢定擲出 <strong>20 (大失敗)</strong> 時，擲 1D20 查看發生了什麼悲劇：</p>
         <table class="rules-table">
           <thead><tr><th style="width:60px;">D20</th><th>災難描述</th></tr></thead>
           <tbody>
@@ -493,7 +493,7 @@
 
       <div id="range-fumble" class="combat-sub-content text-block">
         <h2>遠程大失敗 (1D20) <span class="tag-badge">房規調整</span></h2>
-        <p>當射擊檢定擲出 <strong>1 (大失敗)</strong> 時，擲 1D20 查看發生了什麼意外：</p>
+        <p>當射擊檢定擲出 <strong>20 (大失敗)</strong> 時，擲 1D20 查看發生了什麼意外：</p>
         <table class="rules-table">
           <thead><tr><th style="width:60px;">D20</th><th>災難描述</th></tr></thead>
           <tbody>
@@ -548,7 +548,7 @@
       <ul>
         <li>穿戴護甲可以保護你的身體不受傷害。將你穿戴的護甲寫在角卡的護甲欄位，且不算進負重。</li>
         <li>穿上或卸下護甲在戰鬥中需要一個動作。</li>
-        <li>你同時只能穿戴一套護甲。你同時只能穿戴一套護甲。</li>
+        <li>你同時只能穿戴一套護甲。</li>
         <li>有些護甲會讓你的特定技能檢定獲得劣勢。</li>
         <li><strong>護甲值（AR）：</strong>每當你受到物理攻擊的傷害時，將受到的傷害減去護甲值。若傷害完全被護甲抵消，則敵人的武器反而會受到自己的攻擊傷害，有可能會因此受損。</li>
         <li><strong>頭盔：</strong>你可以同時穿戴一套護甲和一個頭盔，進一步提升你的護甲值。</li>
@@ -596,7 +596,7 @@
           <tr><th style="width:50px">D20</th><th>重傷</th><th>效果</th><th style="width:80px">痊癒</th></tr>
         </thead>
         <tbody>
-          <tr><td>1-3</td><td>鼻子骨折</td><td>所有<strong>察覺</strong>檢定獲得 1 個劣勢。</td><td>1D6 天</td></tr>
+          <tr><td>1-2</td><td>鼻子骨折</td><td>所有<strong>察覺</strong>檢定獲得 1 個劣勢。</td><td>1D6 天</td></tr>
           <tr><td>3-4</td><td>臉部留疤</td><td>所有<strong>表演</strong>和<strong>遊說</strong>檢定獲得 1 個劣勢。</td><td>2D6 天</td></tr>
           <tr><td>5-6</td><td>牙齒斷裂</td><td><strong>表演</strong>和<strong>遊說</strong>技能數值永久 -2。</td><td>-</td></tr>
           <tr><td>7-8</td><td>肋骨骨折</td><td>基於<strong>力量</strong>和<strong>敏捷</strong>的所有檢定獲得 1 個劣勢。</td><td>1D6 天</td></tr>
@@ -630,6 +630,19 @@
         <li><strong>承受狀態：</strong>承受狀態最常見的原因是「強推檢定」。在你強推檢定後，你必須選擇一個狀態，並描述你是如何承受該狀態的。你也可能會因為其他原因而承受狀態，例如怪物的攻擊或法術。</li>
         <li><strong>複數狀態：</strong>若你即將承受的狀態是你已經擁有的狀態，則你必須選擇另一個狀態。若你在擁有全部六種狀態的情況下又即將承受狀態，你會改為失去 1D6 WP。若你沒有 WP 可以扣，則改為失去 1D6 HP。</li>
         <li><strong>恢復狀態：</strong>你可以在短休後自選恢復一個狀態。長休可以恢復所有狀態。</li>
+      </ul>
+
+      <h3>特殊效果 <span class="tag-badge house">馬茲提卡</span></h3>
+      <p>法術、毒藥與能力可能造成以下效果。它們不算在六種狀態之內，休息也無法移除，只會在來源註明的時間結束時消失。若來源另有說明，以該說明為準。</p>
+      <ul>
+        <li><strong>目盲：</strong>你視同處於完全黑暗之中：無法疾走，也無法進行遠程攻擊；近戰攻擊前必須先通過一次<strong>察覺</strong>檢定（不花費動作）。只能依靠視覺進行的檢定自動失敗。</li>
+        <li><strong>麻痺：</strong>你無法移動，也無法執行任何動作，包括反應和自由動作。</li>
+        <li><strong>束縛（定身、禁錮）：</strong>你無法移動，但仍可執行動作。除非另有說明，你可以用一個動作進行<strong>力量</strong>檢定來掙脫。</li>
+        <li><strong>窒息：</strong>你無法說話，也無法施放需要聲音的法術。你在每回合開始時必須進行一次<strong>體質</strong>檢定（不花費動作），失敗則視為<strong>溺水</strong>。</li>
+        <li><strong>繳械：</strong>你手中的武器或物品脫手掉落。撿起它需要一個動作。</li>
+        <li><strong>潰逃：</strong>你在自己的回合必須盡可能遠離恐懼來源。</li>
+        <li><strong>流血：</strong>你在每回合開始時受到 1D4 傷害（無視護甲），直到接受治療或戰鬥結束。</li>
+        <li><strong>抗性：</strong>你受到的該類傷害減半。</li>
       </ul>
     </div>
   </div>
@@ -809,7 +822,7 @@
       </ul>
 
       <h3>🐆 豹斑熱 (Jaguar Fever) <span class="tag-badge house">馬茲提卡</span></h3>
-      <p><em>一種由吸血蝙蝠傳播的病毒。患者皮膚會出現如同美洲豹花紋般的紫紅色斑點，伴隨極度高燒與幻覺。</em></p>
+      <p><em>一種由吸血蝙蝠傳播的病毒。患者皮膚會出現如同捷豹花紋般的紫紅色斑點，伴隨極度高燒與幻覺。</em></p>
       <ul>
         <li><strong>效力：</strong>中效。</li>
         <li><strong>特殊：</strong>高燒讓你的感官錯亂。所有 <strong>智力</strong>檢定獲得一個劣勢。在戰鬥時，每一輪你必須通過 意志 檢定，否則會分不清敵我而攻擊最近的生物。</li>
@@ -848,12 +861,13 @@
         <li>若你繼續沒吃東西，每天就會再失去 1 HP。</li>
         <li>若你在飢餓時 HP 歸零，你會在一天後活活餓死。</li>
         <li>一旦你吃下至少一份食物，你就不再飢餓，可以正常恢復 HP、WP 和狀態。</li>
-        <li>只要擁有食物，你就視為同時擁有充足的水分，不用額外紀錄攜帶的水。</li>
+        <li>在一般地形，只要擁有食物，你就視為同時擁有充足的水分，不用額外紀錄攜帶的水。</li>
+        <li><strong>沙漠與酷熱地區：</strong>你必須另外記錄飲水，每人每天消耗 1 份。若一整天沒有喝水，你會陷入<strong>脫水</strong>（視為飢餓），直到喝下至少一份水。</li>
       </ul>
     </div>
 
     <div id="hz-cord" class="combat-sub-content text-block">
-      <h2>寒冷 Cord</h2>
+      <h2>寒冷 Cold</h2>
       <ul>
         <li>當天氣非常寒冷，而你無法保持暖和時，你必須經常進行求生檢定。這通常需要每班時間進行一次，但在極度寒冷的情況下，可以需要每段時間甚至每輪進行一次。</li>
         <li>若你沒有毛毯，你的檢定有劣勢。若你穿著毛皮大衣，你的檢定有優勢。</li>
